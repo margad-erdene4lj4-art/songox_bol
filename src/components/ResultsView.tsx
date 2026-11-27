@@ -156,6 +156,34 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
       {/* Top 3 Careers */}
       <div className="space-y-5">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+          <h3 className="text-base font-bold text-slate-900 mb-3">
+            Тохирлын харьцуулалт
+          </h3>
+          <div className="space-y-3">
+            {topCareers.map((c, idx) => (
+              <div key={c.id} className="space-y-1">
+                <div className="flex items-center justify-between gap-4 text-xs sm:text-sm">
+                  <span className="font-semibold text-slate-800 truncate">
+                    0{idx + 1}. {c.title}
+                  </span>
+                  <span className="font-mono-num font-bold text-slate-900 shrink-0">
+                    {c.percent}%
+                  </span>
+                </div>
+                <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      idx === 0 ? 'bg-indigo-700' : idx === 1 ? 'bg-sky-600' : 'bg-slate-400'
+                    }`}
+                    style={{ width: `${c.percent}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <h3 className="text-lg sm:text-xl font-bold text-slate-900">
           Чиний бодит өгөгдөлд хамгийн их тохирсон 3 мэргэжил
         </h3>

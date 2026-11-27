@@ -434,7 +434,16 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>Бодит Мэргэжил ба Их Сургууль Сонголтын Судалгаа</span>
-          <span>Монголын ЕБС, ЭШ ба Хөдөлмөрийн зах зээлийн лавлагаа</span>
+          <div className="flex items-center gap-4">
+            <span>Монголын ЕБС, ЭШ ба Хөдөлмөрийн зах зээлийн лавлагаа</span>
+            <a
+              href="/bodit-mergejil.html"
+              download="bodit-mergejil.html"
+              className="font-semibold text-indigo-700 hover:underline whitespace-nowrap"
+            >
+              HTML файл татах
+            </a>
+          </div>
         </div>
       </footer>
     </div>

@@ -1,0 +1,2486 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бодит Мэргэжил ба Их Сургууль Сонголтын Судалгаа</title>
+  <meta name="description" content="Монголын ЕБС-ийн сурагчдын дуртай хичээл, ЭШ, бодит сонирхол болон оршин суугаа аймаг сум дээр тулгуурлан мэргэжил, их сургууль санал болгож, хэрэглэгчийн түүхийг хадгалдаг систем." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --sky: #0369a1;
+      --sky-bg: #f0f9ff;
+      --sky-border: #bae6fd;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Header (3-zone contract) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      background: none;
+      border: none;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .brand:hover { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 4px 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--surface-muted);
+      padding: 8px 16px;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    .auth-zone {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .user-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 260px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      z-index: 40;
+      display: none;
+    }
+    .user-dropdown.open { display: block; }
+
+    .user-meta {
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--surface-muted);
+    }
+    .user-meta-name { font-size: 0.875rem; font-weight: 700; color: var(--text); }
+    .user-meta-email { font-size: 0.75rem; color: var(--text-muted); word-break: break-all; }
+
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .dropdown-item:hover { background: var(--bg); color: var(--text); }
+    .dropdown-item.danger { color: var(--danger); }
+    .dropdown-item.danger:hover { background: var(--danger-bg); }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .sub-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .alert-info { background: var(--primary-soft); border: 1px solid #c7d2fe; color: #1e1b4b; }
+    .alert-muted { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
+    .alert-success { background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: #064e3b; }
+    .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #991b1b; }
+    .alert-warn { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+
+    /* Two-Column Grid Layouts */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .workspace-split {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .rail {
+      position: sticky;
+      top: 88px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--surface-muted);
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .req { color: var(--danger); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.875rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .select:disabled {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .progress-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .progress-step { color: #94a3b8; }
+    .progress-step.active { color: var(--primary); }
+    .progress-step.done { color: var(--emerald); }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    /* Subject Matrix */
+    .subject-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--surface-muted);
+    }
+    .subject-row:last-child { border-bottom: none; }
+    .subject-row.missed { background: var(--danger-bg); border-radius: 8px; }
+    .subject-name { font-size: 0.875rem; font-weight: 600; min-width: 190px; }
+
+    .level-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Selectable Grid Options */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .check-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .check-card:hover { border-color: var(--primary); }
+    .check-card.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #1e1b4b;
+    }
+    .check-box {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: #fff;
+    }
+    .check-card.active .check-box {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .radio-stack { display: grid; gap: 8px; }
+    .radio-card {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .radio-card:hover { border-color: var(--primary); }
+    .radio-card.active { background: var(--primary-soft); border-color: var(--primary); }
+    .radio-title { font-size: 0.875rem; font-weight: 700; color: var(--text); }
+    .radio-card.active .radio-title { color: #1e1b4b; }
+    .radio-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Results */
+    .result-banner {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .result-banner h2 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin: 6px 0 8px; }
+    .result-meta {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .career-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .career-card.top1 { border-color: var(--primary); box-shadow: 0 4px 16px rgba(67, 56, 202, 0.08); }
+
+    .match-badge {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .info-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 0.875rem;
+    }
+    .info-green { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+    .info-warn { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+    .info-sky { background: var(--sky-bg); border: 1px solid var(--sky-border); color: var(--text); }
+    .info-gray { background: var(--bg); border: 1px solid var(--border); color: var(--text-secondary); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .err-text { color: var(--danger); font-size: 0.875rem; font-weight: 600; margin-top: 12px; }
+    .warn-text { color: var(--amber); font-size: 0.875rem; font-weight: 600; margin-top: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-split, .workspace-split, .grid-2, .roadmap-grid { grid-template-columns: 1fr; }
+      .rail { position: static; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+      .check-grid, .check-grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .topbar-inner { gap: 12px; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      main { padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brandBtn">Бодит Мэргэжил</button>
+
+      <nav class="nav-links">
+        <button type="button" class="nav-link active" data-tab="survey">Судалгаа</button>
+        <button type="button" class="nav-link" data-tab="history" id="navHistory">Хадгалсан түүх</button>
+        <button type="button" class="nav-link" data-tab="guide">ЭШ & Сургууль</button>
+      </nav>
+
+      <div class="auth-zone" id="authZone">
+        <span style="font-size:0.8rem;color:#64748b;" id="authLoadingText">Шалгаж байна...</span>
+      </div>
+    </div>
+
+    <div class="mobile-nav">
+      <button type="button" class="nav-link active" data-tab="survey">Судалгаа</button>
+      <button type="button" class="nav-link" data-tab="history" id="mobileNavHistory">Хадгалсан түүх</button>
+      <button type="button" class="nav-link" data-tab="guide">ЭШ & Сургууль</button>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>Бодит Мэргэжил ба Их Сургууль Сонголтын Судалгаа</span>
+      <span>Монголын ЕБС, ЭШ ба Хөдөлмөрийн зах зээлийн лавлагаа</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut,
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      collection,
+      deleteDoc,
+      doc,
+      getDoc,
+      getDocFromServer,
+      getFirestore,
+      onSnapshot,
+      query,
+      serverTimestamp,
+      setDoc,
+      updateDoc,
+      where,
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      projectId: "gen-lang-client-0250098826",
+      appId: "1:533148831897:web:10824b855508b384e96808",
+      apiKey: "AIzaSyAKkPc3BeapVFwxmMLSZ6O6w-G2LtRoaV0",
+      authDomain: "gen-lang-client-0250098826.firebaseapp.com",
+      firestoreDatabaseId: "ai-studio-48323093-a81a-4d20-b831-df2ee981c9b5",
+      storageBucket: "gen-lang-client-0250098826.firebasestorage.app",
+      messagingSenderId: "533148831897",
+      measurementId: "",
+      oAuthClientId: "533148831897-2gd3783eros7526ar945n4qgjoevkudf.apps.googleusercontent.com",
+      recaptchaSiteKey: ""
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    function handleFirestoreError(error, operationType, path) {
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: auth.currentUser?.uid,
+          email: auth.currentUser?.email,
+          emailVerified: auth.currentUser?.emailVerified,
+          isAnonymous: auth.currentUser?.isAnonymous,
+          tenantId: auth.currentUser?.tenantId,
+          providerInfo: (auth.currentUser?.providerData || []).map((p) => ({
+            providerId: p.providerId,
+            email: p.email,
+          })),
+        },
+        operationType,
+        path,
+      };
+      console.error("Firestore Error:", JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    (async () => {
+      try {
+        await getDocFromServer(doc(db, "test", "connection"));
+      } catch (err) {
+        if (err instanceof Error && err.message.includes("the client is offline")) {
+          console.error("Please check your Firebase configuration.");
+        }
+      }
+    })();
+
+    // --- Data ---
+    const MONGOLIA_LOCATIONS = {
+      "Улаанбаатар хот": [
+        "Багануур дүүрэг", "Багахангай дүүрэг", "Баянгол дүүрэг", "Баянзүрх дүүрэг",
+        "Налайх дүүрэг", "Сонгинохайрхан дүүрэг", "Сүхбаатар дүүрэг", "Хан-Уул дүүрэг", "Чингэлтэй дүүрэг"
+      ],
+      "Архангай аймаг": [
+        "Батцэнгэл", "Булган", "Жаргалант", "Ихтамир", "Өгийнуур", "Өлзийт", "Өндөр-Улаан",
+        "Тариат", "Төвшрүүлэх", "Хайрхан", "Хангай", "Хашаат", "Хотонт", "Цахир", "Цэнхэр",
+        "Цэцэрлэг", "Чулуут", "Эрдэнэбулган", "Эрдэнэмандал"
+      ],
+      "Баян-Өлгий аймаг": [
+        "Алтай", "Алтанцөгц", "Баяннуур", "Бугат", "Булган", "Буянт", "Дэлүүн",
+        "Ногооннуур", "Өлгий", "Сагсай", "Толбо", "Улаанхус", "Цагааннуур (тосгон)", "Цэнгэл"
+      ],
+      "Баянхонгор аймаг": [
+        "Баацагаан", "Баянбулаг", "Баянговь", "Баянлиг", "Баян-Овоо", "Баян-Өндөр", "Баянхонгор",
+        "Баянцагаан", "Богд", "Бөмбөгөр", "Бууцагаан", "Галуут", "Гурванбулаг", "Жаргалант",
+        "Жинст", "Заг", "Өлзийт", "Хүрээмарал", "Шинэжинст", "Эрдэнэцогт"
+      ],
+      "Булган аймаг": [
+        "Баян-Агт", "Баяннуур", "Бугат", "Булган", "Бүрэгхангай", "Гурванбулаг", "Дашинчилэн",
+        "Могод", "Орхон", "Рашаант", "Сайхан", "Сэлэнгэ", "Тэшиг", "Хангал", "Хишиг-Өндөр", "Хутаг-Өндөр"
+      ],
+      "Говь-Алтай аймаг": [
+        "Алтай", "Баян-Уул", "Бигэр", "Бугат", "Дарви", "Дэлгэр", "Есөнбулаг", "Жаргалан",
+        "Тайшир", "Тонхил", "Төгрөг", "Халиун", "Хөхморьт", "Цогт", "Цээл", "Чандмань", "Шарга", "Эрдэнэ"
+      ],
+      "Говьсүмбэр аймаг": ["Баянтал", "Сүмбэр", "Шивээговь"],
+      "Дархан-Уул аймаг": ["Дархан", "Орхон", "Хонгор", "Шарын гол"],
+      "Дорноговь аймаг": [
+        "Айраг", "Алтанширээ", "Даланжаргалан", "Дэлгэрэх", "Замын-Үүд", "Иххэт", "Мандах",
+        "Өргөн", "Сайншанд", "Сайхандулаан", "Улаанбадрах", "Хатанбулаг", "Хөвсгөл", "Эрдэнэ"
+      ],
+      "Дорнод аймаг": [
+        "Баяндун", "Баянтүмэн", "Баян-Уул", "Булган", "Гурванзагал", "Дашбалбар", "Матад",
+        "Сэргэлэн", "Халхгол", "Хөлөнбуйр", "Хэрлэн", "Цагаан-Овоо", "Чойбалсан", "Чулуунхороот"
+      ],
+      "Дундговь аймаг": [
+        "Адаацаг", "Баянжаргалан", "Говь-Угтаал", "Гурвансайхан", "Дэлгэрхангай", "Дэлгэрцогт",
+        "Дэрэн", "Луус", "Өлзийт", "Өндөршил", "Сайнцагаан", "Сайхан-Овоо", "Хулд", "Цагаандэлгэр", "Эрдэнэдалай"
+      ],
+      "Завхан аймаг": [
+        "Алдархаан", "Асгат", "Баянтэс", "Баянхайрхан", "Дөрвөлжин", "Завханмандал", "Идэр",
+        "Их-Уул", "Нөмрөг", "Отгон", "Сантмаргаз", "Сонгино", "Тосонцэнгэл", "Түдэвтэй",
+        "Тэлмэн", "Тэс", "Улиастай", "Ургамал", "Цагаанхайрхан", "Цагаанчулуут", "Цэцэн-Уул",
+        "Шилүүстэй", "Эрдэнэхайрхан", "Яруу"
+      ],
+      "Орхон аймаг": ["Баян-Өндөр", "Жаргалант"],
+      "Өвөрхангай аймаг": [
+        "Арвайхээр", "Баруунбаян-Улаан", "Бат-Өлзий", "Баянгол", "Баян-Өндөр", "Богд", "Бүрд",
+        "Гучин-Ус", "Есөнзүйл", "Зүүнбаян-Улаан", "Нарийнтээл", "Өлзийт", "Сант", "Тарагт",
+        "Төгрөг", "Уянга", "Хайрхандулаан", "Хархорин", "Хужирт"
+      ],
+      "Өмнөговь аймаг": [
+        "Баяндалай", "Баян-Овоо", "Булган", "Гурвантэс", "Даланзадгад", "Мандал-Овоо", "Манлай",
+        "Ноён", "Номгон", "Сэврэй", "Ханбогд", "Ханхонгор", "Хүрмэн", "Цогт-Овоо", "Цогтцэций"
+      ],
+      "Сүхбаатар аймаг": [
+        "Асгат", "Баруун-Урт", "Баяндэлгэр", "Дарьганга", "Мөнххаан", "Наран", "Онгон",
+        "Сүхбаатар", "Түвшинширээ", "Түмэнцогт", "Уулбаян", "Халзан", "Эрдэнэцагаан"
+      ],
+      "Сэлэнгэ аймаг": [
+        "Алтанбулаг", "Баруунбүрэн", "Баянгол", "Ерөө", "Жавхлант", "Зүүнбүрэн", "Мандал",
+        "Орхон", "Орхонтуул", "Сайхан", "Сант", "Сүхбаатар", "Түшиг", "Хушаат", "Хүдэр",
+        "Цагааннуур", "Шаамар"
+      ],
+      "Төв аймаг": [
+        "Алтанбулаг", "Аргалант", "Архуст", "Батсүмбэр", "Баян", "Баяндэлгэр", "Баянжаргалан",
+        "Баян-Өнжүүл", "Баянхангай", "Баянцагаан", "Баянцогт", "Баянчандмань", "Борнуур", "Бүрэн",
+        "Дэлгэрхаан", "Жаргалант", "Заамар", "Зуунмод", "Лүн", "Мөнгөнморьт", "Өндөрширээт",
+        "Сүмбэр", "Сэргэлэн", "Угтаалцайдам", "Цээл", "Эрдэнэ", "Эрдэнэсант"
+      ],
+      "Увс аймаг": [
+        "Баруунтуруун", "Бөхмөрөн", "Давст", "Завхан", "Зүүнговь", "Зүүнхангай", "Малчин",
+        "Наранбулаг", "Өлгий", "Өмнөговь", "Өндөрхангай", "Сагил", "Тариалан", "Түргэн",
+        "Тэс", "Улаангом", "Ховд", "Хяргас", "Цагаанхайрхан"
+      ],
+      "Ховд аймаг": [
+        "Алтай", "Булган", "Буянт", "Дарви", "Дөргөн", "Дуут", "Жаргалант", "Зэрэг",
+        "Манхан", "Мөнххайрхан", "Мөст", "Мянгад", "Үенч", "Ховд", "Цэцэг", "Чандмань", "Эрдэнэбүрэн"
+      ],
+      "Хөвсгөл аймаг": [
+        "Алаг-Эрдэнэ", "Арбулаг", "Баянзүрх", "Бүрэнтогтох", "Галт", "Жаргалант", "Их-Уул",
+        "Мөрөн", "Рашаант", "Рэнчинлхүмбэ", "Тариалан", "Тосонцэнгэл", "Төмөрбулаг", "Түнэл",
+        "Улаан-Уул", "Ханх", "Хатгал (тосгон)", "Цагааннуур", "Цагаан-Уул", "Цагаан-Үүр",
+        "Цэцэрлэг", "Чандмань-Өндөр", "Шинэ-Идэр", "Эрдэнэбулган"
+      ],
+      "Хэнтий аймаг": [
+        "Батноров", "Батширээт", "Баян-Адарга", "Баянмөнх", "Баян-Овоо", "Баянхутаг", "Биндэр",
+        "Бор-Өндөр", "Галшар", "Дадал", "Дархан", "Дэлгэрхаан", "Жаргалтхаан", "Мөрөн",
+        "Норовлин", "Өмнөдэлгэр", "Хэрлэн", "Цэнхэрмандал"
+      ]
+    };
+
+    const REGIONAL_UNI_TIPS = {
+      "Улаанбаатар хот": [
+        "Нийслэлд МУИС, ШУТИС, АШУҮИС, СЭЗИС, МУБИС, СУИС, ХААИС, ДХИС, МГТИС (Налайх) зэрэг улсын болон хувийн их, дээд сургууль, КООСЭН коллежүүд төвлөрсөн."
+      ],
+      "Дархан-Уул аймаг": [
+        "ШУТИС — Дархан-Уул аймаг дахь Технологийн сургууль (Инженер, МТ, Барилга, Эрчим хүч)",
+        "АШУҮИС — Дархан-Уул аймаг дахь Анагаах ухааны сургууль (Эмч, Сувилахуй)",
+        "ХААИС — Агроэкологи, бизнесийн сургууль (Дархан)",
+        "Дархан-Өргөө / Дархан Политехник коллеж (Техник, цахилгаан, барилгын мэргэжил)"
+      ],
+      "Орхон аймаг": [
+        "ШУТИС — Эрдэнэт цогцолбор дээд сургууль (Уул уурхай, Механик, Цахилгаан, МТ)",
+        "МУИС — Эрдэнэт сургууль (Бизнес, Эдийн засаг, Хүмүүнлэг, МТ)",
+        "Эрдэнэт Политехник коллеж (Үйлдвэр, уул уурхай, засварын практик мэргэжлүүд)"
+      ],
+      "Ховд аймаг": [
+        "МУИС — Баруун бүсийн сургууль (Багш, Шинжлэх ухаан, МТ, Хүмүүнлэг, Бизнес)",
+        "Ховд Хөгжил Политехник коллеж"
+      ],
+      "Завхан аймаг": [
+        "МУИС — Завхан сургууль (Санхүү, Нягтлан бодох бүртгэл, Бизнес, МТ)",
+        "СУИС — Завхан аймаг дахь Хөгжим бүжгийн коллеж"
+      ],
+      "Архангай аймаг": ["МУБИС — Архангай аймаг дахь Багшийн сургууль (СӨБ, Бага ба Дунд ангийн багш)"],
+      "Баян-Өлгий аймаг": ["МУБИС — Баян-Өлгий аймаг дахь Багшийн сургууль"],
+      "Говь-Алтай аймаг": ["АШУҮИС — Говь-Алтай аймаг дахь Анагаах ухааны сургууль"],
+      "Дорноговь аймаг": ["АШУҮИС — Дорноговь аймаг дахь Анагаах ухааны сургууль"],
+      "Дорнод аймаг": ["Дорнод Их Сургууль (Багш, Инженер, Бизнес, Хүмүүнлэг — Зүүн бүсийн гол их сургууль)"],
+      "Өмнөговь аймаг": ["Өмнөговь Политехник коллеж болон уул уурхайн компаниудын (Оюу Толгой, Эрдэнэс Тавантолгой гэх мэт) тэтгэлэгт хөтөлбөрүүд"],
+      "Өвөрхангай аймаг": ["ШУТИС — Өвөрхангай аймаг дахь Технологийн сургууль / Политехник коллеж"],
+      "Сүхбаатар аймаг": ["ШУТИС — Сүхбаатар аймаг дахь салбар сургууль болон зүүн бүсийн Дорнод Их Сургууль"]
+    };
+
+    const GRADE_OPTIONS = ["6–8 дугаар анги", "9 дүгээр анги", "10 дугаар анги", "11 дүгээр анги", "12 дугаар анги"];
+
+    const REAL_SUBJECTS = [
+      { id: "math", name: "Математик" },
+      { id: "it", name: "Мэдээллийн технологи" },
+      { id: "phys", name: "Физик" },
+      { id: "chem", name: "Хими" },
+      { id: "bio", name: "Биологи" },
+      { id: "mon", name: "Монгол хэл, уран зохиол" },
+      { id: "eng", name: "Англи хэл / Гадаад хэл" },
+      { id: "soc", name: "Нийгэм судлал" },
+      { id: "hist", name: "Түүх" },
+      { id: "geo", name: "Газар зүй" },
+      { id: "art", name: "Дүрслэх урлаг / Дизайн / Технологи" },
+      { id: "pe", name: "Биеийн тамир / Эрүүл мэнд" }
+    ];
+
+    const EYESH_SUBJECTS = [
+      { id: "math", name: "Математик" },
+      { id: "eng", name: "Англи хэл" },
+      { id: "mon", name: "Монгол хэл" },
+      { id: "soc", name: "Нийгэм судлал" },
+      { id: "phys", name: "Физик" },
+      { id: "chem", name: "Хими" },
+      { id: "bio", name: "Биологи" },
+      { id: "hist", name: "Түүх" },
+      { id: "geo", name: "Газар зүй" },
+      { id: "rus", name: "Орос хэл" }
+    ];
+
+    const SUBJECT_LEVELS = [
+      { val: 0, label: "Дуртай биш / Сул" },
+      { val: 1, label: "Дундаж" },
+      { val: 2, label: "Сайн сурдаг" },
+      { val: 3, label: "Маш дуртай & Онц" }
+    ];
+
+    const REAL_HOBBIES = [
+      { id: "coding", label: "Код бичих, програм/вэб хэрхэн ажилладгийг судлах" },
+      { id: "repair", label: "Техник, машин, цахилгаан хэрэгсэл задалж угсрах" },
+      { id: "medical", label: "Хүний бие, өвчин эмгэг, эрүүл мэндийн талаар судлах" },
+      { id: "care", label: "Хүмүүсийг асрах, зовлонг нь хуваалцаж туслах" },
+      { id: "design", label: "Зураг зурах, фото/видео эвлүүлэх, постер дизайн хийх" },
+      { id: "build", label: "Барилга, гэр орны тавилга, орон зайг зураглаж төлөвлөх" },
+      { id: "finance", label: "Мөнгө санхүү, хувьцаа, тооцоо бүртгэл нарийн хөтлөх" },
+      { id: "business", label: "Наймаа хийх, бүтээгдэхүүн сурталчлах, ашиг олох санаа бодох" },
+      { id: "teach", label: "Дүү нар болон найзууддаа хичээл зааж ойлгуулах" },
+      { id: "debate", label: "Хууль дүрэм, нийгмийн асуудлаар мэтгэлцэх, илтгэл тавих" },
+      { id: "writing", label: "Нийтлэл, түүх, контент бичих эсвэл гадаад хэлнээс орчуулах" },
+      { id: "nature", label: "Амьтан ургамал арчлах, хөдөө аж ахуй, байгаль орчин судлах" },
+      { id: "travel", label: "Аялал зохион байгуулах, жуулчидтай харилцах, соёл судлах" },
+      { id: "sport", label: "Спорт, биеийн хүчний хөдөлгөөн, бэлтгэл хийх" }
+    ];
+
+    const WORK_ENV_QUESTIONS = [
+      {
+        id: "envType",
+        title: "1. Чи өдөр бүр ямар төрлийн зүйлтэй түлхүү ажилламаар байна вэ?",
+        options: [
+          { val: "digital", title: "Компьютер, дата, програм, тооцоолол", desc: "Оффис эсвэл гэрээсээ (remote) дэлгэц дээр төвлөрч ажиллах" },
+          { val: "people", title: "Хүмүүстэй нүүр тулан харилцах, туслах, заах", desc: "Эмнэлэг, сургууль, оффис, үйлчилгээний байгууллагад ажиллах" },
+          { val: "hands", title: "Бодит машин техник, барилга, багаж хэрэгсэл, байгаль", desc: "Үйлдвэр, уурхай, талбай, лабораторид гар бие оролцож ажиллах" },
+          { val: "creative", title: "Урлаг, дизайн, медиа, шинэ санаа бүтээх", desc: "Студи, агентлаг, чөлөөт уран бүтээлийн орчинд ажиллах" }
+        ]
+      },
+      {
+        id: "stability",
+        title: "2. Ирээдүйн ажлын хэв маягийн аль нь чамд илүү амар тайван санагддаг вэ?",
+        options: [
+          { val: "stable", title: "Найдвартай, тогтсон цалин ба нийгмийн баталгаатай салбар", desc: "Жишээ нь: Эмч, багш, санхүүч, төрийн болон томоохон байгууллага" },
+          { val: "growth", title: "Өрсөлдөөн ихтэй ч ур чадвараасаа шалтгаалж өндөр орлого олох салбар", desc: "Жишээ нь: Програм хангамж, бизнес, маркетинг, уул уурхай/инженер" },
+          { val: "own", title: "Өөрийн бизнесийг эхлүүлэх эсвэл чөлөөт (freelance) ажил хийх", desc: "Дизайн, худалдаа, контент, зөвлөх үйлчилгээ гэх мэт" }
+        ]
+      }
+    ];
+
+    const BEHAVIOR_QUESTIONS = [
+      {
+        id: "problemSolve",
+        title: "1. Хэцүү, ойлгомжгүй даалгавар эсвэл асуудал тулгарвал чи яадаг вэ?",
+        options: [
+          { val: "logic", title: "Шат дараатай задалж, логик гаргалгаагаар учрыг нь олдог", desc: "Тоо, код, техникийн эвдрэл зэрэгт тэвчээртэй суудаг" },
+          { val: "social", title: "Найз нөхөд, багштайгаа ярилцаж хамтдаа шийддэг", desc: "Хүнтэй зөвлөлдөхөд толгой илүү хурдан ажилладаг" },
+          { val: "creative", title: "Шал өөр, шинэлэг аргаар хийх гээд оролддог", desc: "Нэг хэвийн дүрмээр явах дургүй" },
+          { val: "practical", title: "Шууд барьж аваад туршиж үзэж байж ойлгодог", desc: "Онол уншихаас илүү гараараа хийх дуртай" }
+        ]
+      },
+      {
+        id: "teamRole",
+        title: "2. Анги, багийн ажил хийхэд чи ихэвчлэн ямар үүрэг гүйцэтгэдэг вэ?",
+        options: [
+          { val: "leader", title: "Хүмүүсийг зохион байгуулж, хэн юу хийхийг хуваарилдаг", desc: "Удирдах, ярьж ойлгуулах дуртай" },
+          { val: "analyst", title: "Мэдээлэл цуглуулж, тооцоо судалгааг нь нямбай хийдэг", desc: "Алдаа мадаггүй, эмх цэгцтэй гүйцэтгэдэг" },
+          { val: "creator", title: "Слайд, зураг, танилцуулгыг гоё үзэмжтэй болгодог", desc: "Өнгө үзэмж, бичвэр, бүтээлч хэсгийг хариуцдаг" },
+          { val: "supporter", title: "Бусдад тусалж, багийн уур амьсгалыг эв найртай байлгадаг", desc: "Хүмүүсийг сонсож, дэмжих чадвар сайтай" }
+        ]
+      },
+      {
+        id: "strength",
+        title: "3. Чи өөрийнхөө хамгийн бодит, төрөлхийн давуу талыг юу гэж хардаг вэ?",
+        options: [
+          { val: "mathLogic", title: "Тоо бодох, сэтгэн бодох, компьютер хурдан сурах", desc: "" },
+          { val: "handsCraft", title: "Гарын ур дүй, техник сэтгэлгээ, биеийн хөдөлгөөн", desc: "" },
+          { val: "empathyComm", title: "Хүний сэтгэлийг ойлгох, тэвчээртэй сонсох, халамжлах", desc: "" },
+          { val: "speakLead", title: "Хэл яриа сайтай, хүн үнэмшүүлэх, бичих ба хэл сурах", desc: "" },
+          { val: "visualArt", title: "Харааны мэдрэмж, зурах, загвар зохион бүтээх", desc: "" }
+        ]
+      },
+      {
+        id: "studyHabit",
+        title: "4. Урт хугацаанд хүнд хичээл (жишээ нь 6 жил анагаах, эсвэл гүнзгий математик) уйгагүй сурах тэвчээр хэр вэ?",
+        options: [
+          { val: "high", title: "Маш тэвчээртэй — зорилгоо тавьсан бол олон жил сурч чадна", desc: "" },
+          { val: "medium", title: "Дуртай сэдэв байвал хичээнэ, гэхдээ хэт хүнд онолоос халширдаг", desc: "" },
+          { val: "practical", title: "Олон жил ном уншихаас илүү хурдан практик ур чадвар эзэмшээд ажилламаар байна", desc: "" }
+        ]
+      }
+    ];
+
+    const CAREERS = [
+      {
+        id: "software_it",
+        title: "Програм хангамжийн инженер / МТ, Кибер аюулгүй байдал",
+        desc: "Програм, вэбсайт, аппликейшн, хиймэл оюун ухаан болон мэдээллийн аюулгүй байдлыг бүтээж хамгаалах мэргэжил.",
+        eyeshReq: ["math", "phys", "eng"],
+        eyeshText: "Суурь: Математик | Дагалдах: Физик эсвэл Англи хэл",
+        coreSubjects: { math: 1.0, it: 1.0, eng: 0.7, phys: 0.5 },
+        mandatoryMin: ["math"],
+        hobbies: ["coding", "finance"],
+        envs: ["digital"],
+        stabilities: ["growth", "own"],
+        strengths: ["mathLogic"],
+        behaviors: ["logic", "analyst"],
+        marketReality: "ӨНДӨР ЭРЭЛТТЭЙ (Монголд ч, дэлхийд ч). Банк санхүү, технологийн компаниудаас гадна гадаадын компанид гэрээсээ (remote) өндөр цалинтай ажиллах боломжтой. Гэхдээ математик, логик сэтгэлгээ болон англи хэл зайлшгүй шаарддаг.",
+        universities: [
+          "МУИС (ХШУИС) — Компьютерийн ухаан, Програм хангамж, ХИОУ (~6.1 сая₮/жил)",
+          "ШУТИС (МХТС) — Програм хангамж, Кибер аюулгүй байдал (~6.2–6.5 сая₮/жил)",
+          "Шинэ Монгол Технологийн Дээд Сургууль (ШМТДС) / СЭЗИС (Мэдээллийн систем)",
+          "Орон нутагт: МУИС-ийн Ховд, Эрдэнэт, Завхан болон ШУТИС-ийн Дархан, Эрдэнэт салбар"
+        ]
+      },
+      {
+        id: "doctor",
+        title: "Хүний их эмч / Шүдний эмч / Эм зүйч",
+        desc: "Өвчин оношлох, эмчлэх, хүний амь нас, эрүүл мэндийг аврах хамгийн хариуцлагатай анагаах ухааны мэргэжил.",
+        eyeshReq: ["bio", "chem"],
+        eyeshText: "Суурь: Биологи + Хими (ЭШ-ийн 2 хичээлийн нийлбэрээр жагсаана)",
+        coreSubjects: { bio: 1.0, chem: 1.0, eng: 0.5 },
+        mandatoryMin: ["bio", "chem"],
+        hobbies: ["medical", "care"],
+        envs: ["people", "hands"],
+        stabilities: ["stable"],
+        strengths: ["empathyComm", "mathLogic"],
+        behaviors: ["high", "supporter", "analyst"],
+        needHighStudy: true,
+        marketReality: "ТОГТВОРТОЙ ЭРЭЛТТЭЙ (Ялангуяа орон нутагт нарийн мэргэжлийн эмч дутагдалтай). Суралцах хугацаа урт (6 жил + резидент 2–3 жил), маш их хичээл зүтгэл шаарддаг ч насан туршийн баталгаатай мэргэжил.",
+        universities: [
+          "АШУҮИС — Хүний их эмч, Шүд, Эм зүй (~3.5–6.8 сая₮/жил; орон нутаг: Дархан, Говь-Алтай, Дорноговь)",
+          "Ач Анагаах Ухааны Их Сургууль / Этүгэн Их Сургууль / Шинэ Анагаах Ухаан ИС"
+        ]
+      },
+      {
+        id: "nursing_health",
+        title: "Сувилагч / Хөдөлгөөн засалч / Нийгмийн эрүүл мэнд",
+        desc: "Эмчилгээ, сувилгаа, нөхөн сэргээлт болон эрүүл амьдралын хэв маягийг дэмжих эрүүл мэндийн гол тулгуур мэргэжил.",
+        eyeshReq: ["bio", "chem"],
+        eyeshText: "Суурь: Биологи, Хими (Зарим сургуульд Биологи + Монгол хэл/Нийгэм)",
+        coreSubjects: { bio: 1.0, chem: 0.6, pe: 0.6 },
+        mandatoryMin: ["bio"],
+        hobbies: ["medical", "care", "sport"],
+        envs: ["people", "hands"],
+        stabilities: ["stable"],
+        strengths: ["empathyComm", "handsCraft"],
+        behaviors: ["supporter", "practical"],
+        marketReality: "МАШ ӨНДӨР ХОМСДОЛТОЙ (2025–2035 онд Монголд хамгийн эрэлттэй). Гадаад улсуудад (Япон, Солонгос, Австрали, Герман) ч маш өндөр цалинтай ажлын байр олонтой. Их эмчээс богино хугацаанд (4 жил) төгсөөд шууд ажиллах давуу талтай.",
+        universities: [
+          "АШУҮИС — Сувилахуйн сургууль, Хөдөлгөөн засал, Нийгмийн эрүүл мэнд (БЗС-ийн хөнгөлөлттэй хөтөлбөрүүд)",
+          "Этүгэн ИС / Ач АУИС / Орон нутгийн АШУҮИС-ийн салбар сургуулиуд"
+        ]
+      },
+      {
+        id: "civil_mining_engineer",
+        title: "Барилга, Уул уурхай, Цахилгаан ба Дэд бүтцийн инженер",
+        desc: "Барилга байгууламж, зам гүүр, эрчим хүч, дулаан, уул уурхайн үйлдвэрлэлийг төлөвлөж барьж байгуулах инженер.",
+        eyeshReq: ["math", "phys"],
+        eyeshText: "Суурь: Математик | Дагалдах: Физик (эсвэл Хими)",
+        coreSubjects: { math: 1.0, phys: 1.0, it: 0.5, art: 0.5 },
+        mandatoryMin: ["math", "phys"],
+        hobbies: ["repair", "build"],
+        envs: ["hands", "digital"],
+        stabilities: ["growth", "stable"],
+        strengths: ["handsCraft", "mathLogic"],
+        behaviors: ["practical", "logic"],
+        marketReality: "ХАМГИЙН ИХ АЖЛЫН БАЙРТАЙ САЛБАР (ХАХНХССХ-ийн 2026 оны судалгаагаар барилга, эрчим хүч, уул уурхайн инженер болон цахилгаанчин хамгийн эрэлттэй). Өндөр цалинтай уул уурхай, эрчим хүчний төслүүдэд ажиллах боломж өргөн.",
+        universities: [
+          "ШУТИС — Барилга архитектур, Эрчим хүч, Уул уурхайн сургууль (~6.2 сая₮/жил; Дархан, Эрдэнэт салбар)",
+          "МГТИС (Монгол-Германы хамтарсан их сургууль, Налайх) — Олон улсын инженерийн хөтөлбөр",
+          "Практик хурдан сурах бол: ШУТИС-КООСЭН, Дархан/Эрдэнэт/Өмнөговийн Политехник коллеж"
+        ]
+      },
+      {
+        id: "mechanical_energy",
+        title: "Механик, Автоматжуулалт ба Сэргээгдэх эрчим хүчний инженер",
+        desc: "Машин механизм, робот автоматжуулалт, нар салхины сэргээгдэх эрчим хүчний систем зохион бүтээх, засварлах.",
+        eyeshReq: ["math", "phys"],
+        eyeshText: "Суурь: Математик + Физик",
+        coreSubjects: { phys: 1.0, math: 0.9, it: 0.7 },
+        mandatoryMin: ["phys"],
+        hobbies: ["repair", "coding", "build"],
+        envs: ["hands"],
+        stabilities: ["growth", "stable"],
+        strengths: ["handsCraft", "mathLogic"],
+        behaviors: ["practical", "logic"],
+        marketReality: "ИРЭЭДҮЙД ӨСӨХ ЭРЭЛТТЭЙ. Ногоон эрчим хүч, үйлдвэрийн автоматжуулалт, цахилгаан машин, уул уурхайн хүнд механизмын инженер Монголд маш үнэ цэнтэй.",
+        universities: [
+          "ШУТИС (Механик, тээврийн сургууль / Эрчим хүчний сургууль)",
+          "МГТИС (Налайх) — Механик, Мехатроник, Сэргээгдэх эрчим хүч",
+          "ШМТДС / ШУТИС-КООСЭН технологийн коллеж (9-р ангиас ч орж болдог)"
+        ]
+      },
+      {
+        id: "teacher",
+        title: "Ерөнхий боловсрол ба Сургуулийн өмнөх боловсролын багш",
+        desc: "Хүүхэд залууст мэдлэг олгох, хүмүүжүүлэх, ирээдүйн иргэдийг бэлтгэх нийгмийн хамгийн чухал мэргэжил.",
+        eyeshReq: ["mon", "math", "eng", "soc"],
+        eyeshText: "Заах хичээлийн дагуу (ж.нь Математик, Англи хэл, Монгол хэл, Нийгэм гэх мэт)",
+        coreSubjects: { mon: 0.8, soc: 0.7, eng: 0.7, math: 0.6, pe: 0.5 },
+        mandatoryMin: [],
+        hobbies: ["teach", "care", "sport"],
+        envs: ["people"],
+        stabilities: ["stable"],
+        strengths: ["empathyComm", "speakLead"],
+        behaviors: ["supporter", "leader"],
+        marketReality: "2026 ОНД УЛСЫН ХЭМЖЭЭНД ХАМГИЙН ӨНДӨР ЭРЭЛТТЭЙ (Ялангуяа СӨБ-ийн багш, STEM буюу Математик/Физик/МТ-ийн багш, Англи хэлний багш маш их дутагдалтай). Төрөөс багш мэргэжлээр суралцагчдад тэтгэлэг, орон нутагт нэмэгдэл олгодог.",
+        universities: [
+          "МУБИС (УБ болон Архангай, Баян-Өлгий салбар) — Бүх төрлийн багшийн мэргэжил",
+          "МУИС (УБ болон Ховд, Эрдэнэт) — Шинжлэх ухааны болон хэлний багш",
+          "Дорнод Их Сургууль / ХҮИС"
+        ]
+      },
+      {
+        id: "design_architecture",
+        title: "Архитектор / График ба UI/UX Дизайнер / Медиа",
+        desc: "Барилга орон зай, вэб/апп интерфэйс, брэнд дизайн, видео анимацийг гоо зүй ба функцтэй хослуулан бүтээх.",
+        eyeshReq: ["math", "eng", "mon"],
+        eyeshText: "Ур чадварын шалгалт (Зураг/Зохиомж) + Математик эсвэл Англи хэл",
+        coreSubjects: { art: 1.0, it: 0.7, math: 0.5 },
+        mandatoryMin: ["art"],
+        hobbies: ["design", "build", "coding"],
+        envs: ["creative", "digital"],
+        stabilities: ["own", "growth"],
+        strengths: ["visualArt"],
+        behaviors: ["creator", "creative"],
+        marketReality: "ЧӨЛӨӨТ ЗАХ ЗЭЭЛТЭЙ (Фриланс болон олон улсын төслүүд дээр ажиллах боломжтой). Сайн портфолио буюу бодит бүтээлтэй байвал дипломоос илүү ур чадварыг үнэлдэг.",
+        universities: [
+          "ШУТИС (Барилга архитектур / ҮТС — График, интерьер дизайн)",
+          "СУИС (Дүрслэх, дизайн урлагийн сургууль)",
+          "ШМТДС (Архитектур) / СИТИ Их Сургууль"
+        ]
+      },
+      {
+        id: "finance_data",
+        title: "Санхүү, Нягтлан бодох бүртгэл ба Дата шинжээч",
+        desc: "Байгууллагын санхүү, татвар, хөрөнгө оруулалт болон их хэмжээний тоон өгөгдөлд шинжилгээ хийж шийдвэр гаргадаг мэргэжил.",
+        eyeshReq: ["math", "soc", "eng"],
+        eyeshText: "Суурь: Математик | Дагалдах: Нийгэм судлал эсвэл Англи хэл",
+        coreSubjects: { math: 1.0, it: 0.7, soc: 0.6 },
+        mandatoryMin: ["math"],
+        hobbies: ["finance", "coding", "business"],
+        envs: ["digital"],
+        stabilities: ["stable", "growth"],
+        strengths: ["mathLogic"],
+        behaviors: ["analyst", "logic"],
+        marketReality: "ТОГТВОРТОЙ БӨГӨӨД ЧАНАР ШААРДДАГ. Жирийн нягтлан олон ч, Excel/Python/PowerBI ашигладаг Дата шинжээч, олон улсын ACCA/CPA зэрэгтэй санхүүч Монголд өндөр цалинтай, эрэлттэй.",
+        universities: [
+          "СЭЗИС (Санхүү, Эдийн Засгийн Их Сургууль) — Санхүү, НББ, Банк",
+          "МУИС (Бизнес, Эдийн засаг, Статистик; Завхан ба Эрдэнэт салбар)",
+          "Мандах Их Сургууль — Нягтлан бодох бүртгэл, Аудит"
+        ]
+      },
+      {
+        id: "business_marketing",
+        title: "Бизнес, Маркетинг, Худалдаа ба Логистикийн менежер",
+        desc: "Бүтээгдэхүүн борлуулах, дижитал маркетинг хийх, импорт/экспортын тээвэр логистик болон багийг удирдах.",
+        eyeshReq: ["math", "soc", "eng"],
+        eyeshText: "Суурь: Математик эсвэл Нийгэм судлал | Дагалдах: Англи хэл",
+        coreSubjects: { soc: 0.8, eng: 0.8, math: 0.7, mon: 0.6 },
+        mandatoryMin: [],
+        hobbies: ["business", "finance", "travel"],
+        envs: ["people", "digital"],
+        stabilities: ["growth", "own"],
+        strengths: ["speakLead"],
+        behaviors: ["leader", "creative"],
+        marketReality: "ӨРСӨЛДӨӨН ИХТЭЙ, ЧАДВАР ШААРДАНА. Монголд бизнесийн анги төгсөгчид олон тул зөвхөн онолоор бус, Дижитал маркетинг, Гадаад худалдаа/Логистик, Хятад/Англи хэлтэй хослуулсан нь амжилт олдог.",
+        universities: [
+          "СЭЗИС / МУИС (Бизнесийн сургууль)",
+          "ШУТИС (БуХС — Логистик, Менежмент)",
+          "ХҮИС / Мандах ИС"
+        ]
+      },
+      {
+        id: "psychology_social",
+        title: "Сэтгэл зүйч / Нийгмийн ажилтан",
+        desc: "Хүүхэд, гэр бүл, ажилтнуудын сэтгэл зүйн эрүүл мэндийг дэмжих, зөвлөгөө өгөх, нийгмийн асуудлыг шийдвэрлэх.",
+        eyeshReq: ["soc", "bio", "mon"],
+        eyeshText: "Суурь: Нийгэм судлал эсвэл Биологи | Дагалдах: Монгол хэл / Англи хэл",
+        coreSubjects: { soc: 0.9, bio: 0.7, mon: 0.7 },
+        mandatoryMin: [],
+        hobbies: ["care", "teach", "debate"],
+        envs: ["people"],
+        stabilities: ["stable", "own"],
+        strengths: ["empathyComm"],
+        behaviors: ["supporter", "social"],
+        marketReality: "ЭРЭЛТ НЬ ӨСӨЖ БУЙ ШИНЭ ЧИГЛЭЛ. ЕБС бүрд сэтгэл зүйч ажиллуулах бодлого, мөн хувийн зөвлөгөө, байгууллагын хүний нөөцийн салбарт сэтгэл зүйчдийн хэрэгцээ нэмэгдэж байна.",
+        universities: [
+          "МУИС (ШУС — Сэтгэл судлал)",
+          "МУБИС (Сэтгэл судлал, Нийгмийн ажил)",
+          "ХҮИС / Отгонтэнгэр ИС"
+        ]
+      },
+      {
+        id: "law_ir",
+        title: "Эрх зүйч (Хуульч) / Олон улсын харилцаа",
+        desc: "Хууль эрх зүй, шүүх, гэрээ хэлэлцээр, хүний эрх болон улс хоорондын дипломат харилцааны чиглэл.",
+        eyeshReq: ["soc", "hist", "mon", "eng"],
+        eyeshText: "Суурь: Нийгэм судлал, Түүх | Дагалдах: Монгол хэл, Англи хэл",
+        coreSubjects: { soc: 1.0, hist: 0.9, mon: 0.9, eng: 0.8 },
+        mandatoryMin: ["soc"],
+        hobbies: ["debate", "writing"],
+        envs: ["people", "digital"],
+        stabilities: ["stable", "growth"],
+        strengths: ["speakLead"],
+        behaviors: ["leader", "logic", "high"],
+        needHighStudy: true,
+        marketReality: "ИЛҮҮДЭЛТЭЙ, МАШ ӨНДӨР ӨРСӨЛДӨӨНТЭЙ. Монголд хуульч төгсөгч маш олон тул зөвхөн шилдэг их сургуулиудад өндөр оноотой орж, Хуульчийн мэргэжлийн шалгалтад тэнцсэн, гадаад хэлтэй хүмүүс л сайн ажлын байранд гардаг.",
+        universities: [
+          "МУИС (Хууль зүйн сургууль / ОУХНУС) — ЭШ-ийн маш өндөр босготой",
+          "Дотоод Хэргийн Их Сургууль (ДХИС)",
+          "Шихихутуг ИС / Отгонтэнгэр ИС"
+        ]
+      },
+      {
+        id: "journalism_translation",
+        title: "Сэтгүүлч / Контент бүтээгч / Гадаад хэлний орчуулагч",
+        desc: "Мэдээ мэдээлэл бэлтгэх, видео/сошиал контент хийх, утга зохиол ба гадаад хэлний орчуулга хийх.",
+        eyeshReq: ["mon", "eng", "soc", "hist"],
+        eyeshText: "Суурь: Монгол хэл эсвэл Англи хэл | Дагалдах: Нийгэм судлал / Түүх",
+        coreSubjects: { mon: 1.0, eng: 1.0, soc: 0.6, art: 0.6 },
+        mandatoryMin: ["mon"],
+        hobbies: ["writing", "design", "travel"],
+        envs: ["creative", "people"],
+        stabilities: ["own", "growth"],
+        strengths: ["speakLead", "visualArt"],
+        behaviors: ["creator", "creative"],
+        marketReality: "ДИЖИТАЛ КОНТЕНТ ӨСӨЖ БАЙНА. Уламжлалт сонин/ТВ-ээс илүү дижитал медиа, видео продакшн, бизнесийн PR, мөн Хятад/Солонгос/Япон/Англи хэлний техникийн болон бизнесийн орчуулагч эрэлттэй.",
+        universities: [
+          "МУИС (ШУС — Сэтгүүл зүй, Гадаад хэлний орчуулга)",
+          "ХҮИС (Орчуулга, Сэтгүүл зүй) / СУИС (РТМУС — Медиа, Найруулагч)",
+          "СИТИ ИС / МУБИС"
+        ]
+      },
+      {
+        id: "biotech_agriculture",
+        title: "Биотехнологи, Хүнсний инженер, ХАА ба Байгаль орчин",
+        desc: "Хүнсний аюулгүй байдал, мал эмнэлэг, газар тариалан, экологи болон байгалийн нөхөн сэргээлтийн шинжлэх ухаан.",
+        eyeshReq: ["bio", "chem", "geo"],
+        eyeshText: "Суурь: Биологи, Хими эсвэл Газар зүй",
+        coreSubjects: { bio: 1.0, chem: 0.9, geo: 0.8 },
+        mandatoryMin: ["bio"],
+        hobbies: ["nature", "medical"],
+        envs: ["hands"],
+        stabilities: ["stable"],
+        strengths: ["handsCraft", "mathLogic"],
+        behaviors: ["analyst", "practical"],
+        marketReality: "МОНГОЛЫН СТРАТЕГИЙН САЛБАР (Төгсөгч дутмаг). Хүнсний үйлдвэрлэл, уул уурхайн нөхөн сэргээлт (байгаль орчны мэргэжилтэн), агрономич, малын эмч орон нутаг болон хувийн компаниудад эрэлттэй.",
+        universities: [
+          "ХААИС (Хөдөө Аж Ахуйн Их Сургууль — УБ болон Дархан, Орхон салбар)",
+          "МУИС (Экологи, Биотехнологи, Газар зүй)",
+          "ШУТИС (Хүнс, биотехнологи)"
+        ]
+      },
+      {
+        id: "tourism_hospitality",
+        title: "Аялал жуулчлал, Зочид буудал ба Үйлчилгээний менежмент",
+        desc: "Гадаадын жуулчид хүлээн авах, аяллын хөтөлбөр зохиох, зочид буудал, жуулчны баазын үйлчилгээг удирдах.",
+        eyeshReq: ["eng", "geo", "hist", "soc"],
+        eyeshText: "Суурь: Англи хэл, Газар зүй эсвэл Түүх/Нийгэм",
+        coreSubjects: { eng: 1.0, geo: 0.9, hist: 0.7, soc: 0.6 },
+        mandatoryMin: [],
+        hobbies: ["travel", "nature", "business"],
+        envs: ["people", "hands"],
+        stabilities: ["own", "growth"],
+        strengths: ["speakLead", "empathyComm"],
+        behaviors: ["social", "leader"],
+        marketReality: "ӨСӨЖ БУЙ САЛБАР (\"Go Mongolia\" хөтөлбөрөөр жуулчдын тоо өсөж байгаа ч улирлын шинж чанартай). Гадаад хэл сайн мэддэг, зохион байгуулах чадвартай хүмүүс өөрийн аялал жуулчлалын компани, бааз ажиллуулах боломжтой.",
+        universities: [
+          "МУИС (ШУС / Бизнес — Аялал жуулчлалын менежмент)",
+          "ХААИС / ХҮИС / Олон улсын Улаанбаатарын ИС",
+          "Газарчин / СИТИ ИС (Зочлох үйлчилгээ)"
+        ]
+      }
+    ];
+
+    function emptyInput() {
+      return {
+        studentName: "",
+        studentGrade: "",
+        aimag: "",
+        soum: "",
+        subjectRatings: {},
+        favSubjects: [],
+        eyeshSubjects: [],
+        hobbies: [],
+        envType: "",
+        stability: "",
+        problemSolve: "",
+        teamRole: "",
+        strength: "",
+        studyHabit: ""
+      };
+    }
+
+    function formatSoumLabel(aimag, soum) {
+      if (!soum) return "";
+      return aimag === "Улаанбаатар хот" ? soum : `${soum} сум`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function evaluateCareers(inp) {
+      const subScores = {};
+      REAL_SUBJECTS.forEach((s) => {
+        subScores[s.id] = (inp.subjectRatings[s.id] ?? 0) / 3;
+      });
+
+      const evaluated = CAREERS.map((career) => {
+        let subSum = 0;
+        let subW = 0;
+        Object.keys(career.coreSubjects).forEach((sid) => {
+          const w = career.coreSubjects[sid];
+          let u = subScores[sid] || 0;
+          if (inp.favSubjects.includes(sid)) u = Math.min(1.2, u + 0.25);
+          subSum += u * w;
+          subW += w;
+        });
+        let subjectMatch = subW > 0 ? Math.min(1, subSum / subW) : 0;
+
+        const eyeshOverlap = career.eyeshReq.filter((id) => inp.eyeshSubjects.includes(id));
+        if (eyeshOverlap.length > 0) {
+          subjectMatch = Math.min(1, subjectMatch + eyeshOverlap.length * 0.08);
+        }
+
+        const weakMandatory = [];
+        career.mandatoryMin.forEach((mid) => {
+          if (subScores[mid] === 0) {
+            weakMandatory.push(mid);
+            subjectMatch *= 0.62;
+          } else if (subScores[mid] <= 0.34) {
+            weakMandatory.push(mid);
+            subjectMatch *= 0.85;
+          }
+        });
+
+        const matchedHobbies = career.hobbies.filter((h) => inp.hobbies.includes(h));
+        let hobbyScore = career.hobbies.length > 0 ? matchedHobbies.length / Math.min(2, career.hobbies.length) : 0;
+        hobbyScore = Math.min(1, hobbyScore);
+
+        const envMatch = career.envs.includes(inp.envType) ? 1.0 : 0.2;
+        const stabMatch = career.stabilities.includes(inp.stability) ? 1.0 : 0.4;
+        const interestMatch = hobbyScore * 0.65 + envMatch * 0.25 + stabMatch * 0.1;
+
+        let behScore = 0.25;
+        if (career.strengths.includes(inp.strength)) behScore += 0.4;
+        if (career.behaviors.includes(inp.problemSolve)) behScore += 0.2;
+        if (career.behaviors.includes(inp.teamRole)) behScore += 0.15;
+        if (career.needHighStudy && inp.studyHabit === "practical") behScore *= 0.72;
+        behScore = Math.min(1, behScore);
+
+        const total = subjectMatch * 0.42 + interestMatch * 0.4 + behScore * 0.18;
+        const percent = Math.min(97, Math.max(15, Math.round(total * 100)));
+
+        const reasons = [];
+        const matchedFavNames = inp.favSubjects
+          .filter((id) => career.coreSubjects[id] || career.eyeshReq.includes(id))
+          .map((id) => REAL_SUBJECTS.find((s) => s.id === id)?.name)
+          .filter(Boolean);
+        if (matchedFavNames.length > 0) {
+          reasons.push(`Чиний дуртай хичээл (${matchedFavNames.join(", ")}) энэ мэргэжлийн гол суурьтай таарч байна.`);
+        }
+        if (eyeshOverlap.length > 0) {
+          const names = eyeshOverlap.map((id) => EYESH_SUBJECTS.find((e) => e.id === id)?.name).filter(Boolean);
+          reasons.push(`ЭШ өгөхөөр итгэлтэй сонгосон ${names.join(", ")} хичээл нь элсэлтийн шаардлагад шууд нийцэж байна.`);
+        }
+        if (matchedHobbies.length > 0) {
+          const hobNames = matchedHobbies.map((hid) => REAL_HOBBIES.find((h) => h.id === hid)?.label).filter(Boolean);
+          reasons.push(`Бодит сонирхол: "${hobNames.join('", "')}" гэж сонгосон нь энэ ажлын өдөр тутмын үйл ажиллагаатай яг тохирч байна.`);
+        }
+        if (career.strengths.includes(inp.strength)) {
+          reasons.push("Чиний төрөлхийн давуу тал энэ салбарт өндөр үнэлэгддэг.");
+        }
+        if (reasons.length === 0) {
+          reasons.push("Чиний бусад хариулт болон ажлын орчны сонголттой ерөнхий чиглэлээрээ ойр байна.");
+        }
+
+        const warnings = [];
+        if (weakMandatory.length > 0) {
+          const wNames = weakMandatory.map((id) => REAL_SUBJECTS.find((s) => s.id === id)?.name).filter(Boolean);
+          warnings.push(`Энэ мэргэжлийн гол суурь болох ${wNames.join(", ")} хичээлийг чи "Сул" эсвэл "Дундаж" гэж үнэлсэн байна. Хэрэв үүнийг сонговол одооноос түлхүү бэлдэх шаардлагатай.`);
+        }
+        if (career.needHighStudy && inp.studyHabit === "practical") {
+          warnings.push("Энэ мэргэжил нь олон жил тасралтгүй онол сурах тэвчээр шаарддаг гэдгийг бодолцоорой.");
+        }
+
+        return { ...career, percent, reasons, warnings };
+      });
+
+      evaluated.sort((a, b) => b.percent - a.percent);
+      return evaluated;
+    }
+
+    // --- State ---
+    const state = {
+      user: null,
+      authLoading: true,
+      authError: "",
+      activeTab: "survey",
+      step: 0,
+      input: emptyInput(),
+      hasLocalEdits: false,
+      draft: null,
+      draftSaveState: "idle",
+      submissions: [],
+      topCareers: [],
+      activeSubmissionId: null,
+      activeSubmissionNote: "",
+      isSavingResult: false,
+      errorMsg: "",
+      limitNotice: "",
+      guideSearch: "",
+      guideEyesh: "all",
+      guideAimag: "Улаанбаатар хот",
+      confirmDeleteId: null,
+      confirmDiscardDraft: false,
+      menuOpen: false,
+    };
+
+    let draftTimer = null;
+    let pendingGuestSave = null;
+    let unsubDraft = null;
+    let unsubSubmissions = null;
+
+    const VALID_SUB_IDS = new Set(REAL_SUBJECTS.map((s) => s.id));
+    function clampStr(v, max) { return String(v ?? "").trim().slice(0, max); }
+    function sanitizeRatings(r) {
+      const clean = {};
+      Object.entries(r || {}).forEach(([k, v]) => {
+        if (VALID_SUB_IDS.has(k) && Number.isInteger(v) && v >= 0 && v <= 3) clean[k] = v;
+      });
+      return clean;
+    }
+    function sanitizeArr(arr, max) {
+      return (arr || []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 40)).slice(0, max);
+    }
+
+    async function ensureUserProfile(user) {
+      const path = `users/${user.uid}`;
+      const ref = doc(db, "users", user.uid);
+      try {
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          await setDoc(ref, {
+            uid: user.uid,
+            displayName: clampStr(user.displayName, 120),
+            email: clampStr(user.email, 160),
+            studentName: clampStr(user.displayName, 120),
+            studentGrade: "",
+            aimag: "",
+            soum: "",
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+          const created = await getDoc(ref);
+          return created.exists() ? created.data() : null;
+        }
+        return snap.data();
+      } catch (e) {
+        handleFirestoreError(e, "write", path);
+      }
+    }
+
+    async function saveDraftToDb(uid, stepNum, inp) {
+      const path = `users/${uid}/drafts/current`;
+      const ref = doc(db, "users", uid, "drafts", "current");
+      const base = {
+        userId: uid,
+        currentStep: Math.max(0, Math.min(4, Math.round(stepNum))),
+        studentName: clampStr(inp.studentName, 120),
+        studentGrade: clampStr(inp.studentGrade, 40),
+        aimag: clampStr(inp.aimag, 60),
+        soum: clampStr(inp.soum, 60),
+        subjectRatings: sanitizeRatings(inp.subjectRatings),
+        favSubjects: sanitizeArr(inp.favSubjects, 4),
+        eyeshSubjects: sanitizeArr(inp.eyeshSubjects, 3),
+        hobbies: sanitizeArr(inp.hobbies, 6),
+        envType: clampStr(inp.envType, 30),
+        stability: clampStr(inp.stability, 30),
+        problemSolve: clampStr(inp.problemSolve, 30),
+        teamRole: clampStr(inp.teamRole, 30),
+        strength: clampStr(inp.strength, 30),
+        studyHabit: clampStr(inp.studyHabit, 30),
+      };
+      try {
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          await setDoc(ref, { ...base, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+        } else {
+          const { userId: _u, ...updatable } = base;
+          await updateDoc(ref, { ...updatable, updatedAt: serverTimestamp() });
+        }
+      } catch (e) {
+        handleFirestoreError(e, "write", path);
+      }
+    }
+
+    async function clearDraftFromDb(uid) {
+      const path = `users/${uid}/drafts/current`;
+      const ref = doc(db, "users", uid, "drafts", "current");
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) await deleteDoc(ref);
+      } catch (e) {
+        handleFirestoreError(e, "delete", path);
+      }
+    }
+
+    async function saveSubmissionToDb(uid, inp, top3) {
+      const colRef = collection(db, "users", uid, "submissions");
+      const newRef = doc(colRef);
+      const path = `users/${uid}/submissions/${newRef.id}`;
+      const payload = {
+        userId: uid,
+        status: "completed",
+        studentName: clampStr(inp.studentName, 120),
+        studentGrade: clampStr(inp.studentGrade, 40),
+        aimag: clampStr(inp.aimag, 60),
+        soum: clampStr(inp.soum, 60),
+        subjectRatings: sanitizeRatings(inp.subjectRatings),
+        favSubjects: sanitizeArr(inp.favSubjects, 4),
+        eyeshSubjects: sanitizeArr(inp.eyeshSubjects, 3),
+        hobbies: sanitizeArr(inp.hobbies, 6),
+        envType: clampStr(inp.envType, 30),
+        stability: clampStr(inp.stability, 30),
+        problemSolve: clampStr(inp.problemSolve, 30),
+        teamRole: clampStr(inp.teamRole, 30),
+        strength: clampStr(inp.strength, 30),
+        studyHabit: clampStr(inp.studyHabit, 30),
+        topCareerIds: top3.slice(0, 3).map((c) => clampStr(c.id, 40)),
+        topCareerPercents: top3.slice(0, 3).map((c) => Math.max(0, Math.min(100, Math.round(c.percent)))),
+        note: "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      try {
+        await setDoc(newRef, payload);
+        await updateDoc(doc(db, "users", uid), {
+          studentName: payload.studentName,
+          studentGrade: payload.studentGrade,
+          aimag: payload.aimag,
+          soum: payload.soum,
+          updatedAt: serverTimestamp(),
+        });
+        return newRef.id;
+      } catch (e) {
+        handleFirestoreError(e, "create", path);
+      }
+    }
+
+    function scheduleDraftSave() {
+      if (!state.user || !state.hasLocalEdits || state.step >= 4) return;
+      const meaningful = state.step > 0 || state.input.studentGrade || state.input.aimag || Object.keys(state.input.subjectRatings).length > 0;
+      if (!meaningful) return;
+      state.draftSaveState = "saving";
+      updateSyncStatusEl();
+      if (draftTimer) clearTimeout(draftTimer);
+      draftTimer = setTimeout(async () => {
+        try {
+          await saveDraftToDb(state.user.uid, state.step, state.input);
+          state.draftSaveState = "saved";
+          updateSyncStatusEl();
+        } catch {
+          state.draftSaveState = "idle";
+          updateSyncStatusEl();
+        }
+      }, 700);
+    }
+
+    function updateSyncStatusEl() {
+      const el = document.getElementById("railSyncStatus");
+      if (!el) return;
+      el.textContent = state.draftSaveState === "saving"
+        ? "Бүртгэлд хадгалж байна..."
+        : "Таны бүртгэлд автоматаар хадгалагдаж байна";
+    }
+
+    // --- Auth Listener ---
+    onAuthStateChanged(auth, async (firebaseUser) => {
+      if (unsubDraft) { unsubDraft(); unsubDraft = null; }
+      if (unsubSubmissions) { unsubSubmissions(); unsubSubmissions = null; }
+
+      if (!firebaseUser) {
+        state.user = null;
+        state.authLoading = false;
+        state.draft = null;
+        state.submissions = [];
+        renderAll();
+        return;
+      }
+
+      try {
+        const profile = await ensureUserProfile(firebaseUser);
+        state.user = firebaseUser;
+        state.authLoading = false;
+
+        unsubDraft = onSnapshot(
+          doc(db, "users", firebaseUser.uid, "drafts", "current"),
+          (snap) => {
+            state.draft = snap.exists() ? snap.data() : null;
+            renderAll();
+          },
+          (err) => handleFirestoreError(err, "get", `users/${firebaseUser.uid}/drafts/current`)
+        );
+
+        unsubSubmissions = onSnapshot(
+          query(collection(db, "users", firebaseUser.uid, "submissions"), where("userId", "==", firebaseUser.uid)),
+          (snap) => {
+            const list = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+            list.sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
+            state.submissions = list;
+            renderAll();
+          },
+          (err) => handleFirestoreError(err, "list", `users/${firebaseUser.uid}/submissions`)
+        );
+
+        if (pendingGuestSave) {
+          const p = pendingGuestSave;
+          pendingGuestSave = null;
+          state.isSavingResult = true;
+          renderAll();
+          try {
+            const id = await saveSubmissionToDb(firebaseUser.uid, p.input, p.topCareers);
+            state.activeSubmissionId = id;
+            state.activeSubmissionNote = "";
+            await clearDraftFromDb(firebaseUser.uid);
+          } finally {
+            state.isSavingResult = false;
+          }
+        } else if (state.hasLocalEdits && state.step > 0 && state.step < 4) {
+          await saveDraftToDb(firebaseUser.uid, state.step, state.input);
+        } else if (profile && !state.hasLocalEdits && state.step === 0) {
+          state.input.studentName = state.input.studentName || profile.studentName || "";
+          state.input.studentGrade = state.input.studentGrade || profile.studentGrade || "";
+          state.input.aimag = state.input.aimag || profile.aimag || "";
+          state.input.soum = state.input.soum || profile.soum || "";
+        }
+      } catch (err) {
+        console.error(err);
+        state.user = firebaseUser;
+        state.authLoading = false;
+      }
+      renderAll();
+    });
+
+    async function doSignIn() {
+      state.authError = "";
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        if (err?.code !== "auth/popup-closed-by-user") {
+          state.authError = "Google бүртгэлээр нэвтрэхэд алдаа гарлаа. Popup цонхыг зөвшөөрөөд дахин оролдоно уу.";
+          renderAll();
+        }
+      }
+    }
+
+    function renderHeader() {
+      document.querySelectorAll(".nav-link").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+      const countText = state.user && state.submissions.length > 0 ? ` (${state.submissions.length})` : "";
+      document.getElementById("navHistory").textContent = `Хадгалсан түүх${countText}`;
+      document.getElementById("mobileNavHistory").textContent = `Хадгалсан түүх${countText}`;
+
+      const az = document.getElementById("authZone");
+      if (state.authLoading) {
+        az.innerHTML = `<span style="font-size:0.8rem;color:#64748b;">Шалгаж байна...</span>`;
+      } else if (state.user) {
+        const display = escapeHtml(state.user.displayName || state.user.email || "Хэрэглэгч");
+        az.innerHTML = `
+          <button type="button" class="btn btn-secondary" id="userMenuBtn">
+            <span style="max-width:140px;overflow:hidden;text-overflow:ellipsis;">${display}</span>
+            <span>▾</span>
+          </button>
+          <div class="user-dropdown ${state.menuOpen ? "open" : ""}" id="userDropdown">
+            <div class="user-meta">
+              <div class="user-meta-name">${escapeHtml(state.user.displayName || "Сурагч")}</div>
+              <div class="user-meta-email">${escapeHtml(state.user.email || "")}</div>
+            </div>
+            <button type="button" class="dropdown-item" id="ddHistory">Миний хадгалсан түүх (${state.submissions.length})</button>
+            <button type="button" class="dropdown-item danger" id="ddLogout">Системээс гарах</button>
+          </div>
+        `;
+        document.getElementById("userMenuBtn").onclick = (e) => {
+          e.stopPropagation();
+          state.menuOpen = !state.menuOpen;
+          renderHeader();
+        };
+        document.getElementById("ddHistory").onclick = () => {
+          state.menuOpen = false;
+          state.activeTab = "history";
+          renderAll();
+        };
+        document.getElementById("ddLogout").onclick = async () => {
+          state.menuOpen = false;
+          await signOut(auth);
+          state.activeSubmissionId = null;
+          state.activeSubmissionNote = "";
+        };
+      } else {
+        az.innerHTML = `<button type="button" class="btn btn-primary" id="headerSignInBtn">Google-ээр нэвтрэх</button>`;
+        document.getElementById("headerSignInBtn").onclick = doSignIn;
+      }
+    }
+
+    document.addEventListener("click", () => {
+      if (state.menuOpen) { state.menuOpen = false; renderHeader(); }
+    });
+    document.getElementById("brandBtn").onclick = () => { state.activeTab = "survey"; renderAll(); };
+    document.querySelectorAll(".nav-link").forEach((btn) => {
+      btn.onclick = () => { state.activeTab = btn.dataset.tab; window.scrollTo({ top: 0, behavior: "smooth" }); renderAll(); };
+    });
+
+    function renderAll() {
+      renderHeader();
+      const main = document.getElementById("appMain");
+      const errBanner = state.authError
+        ? `<div class="alert alert-danger"><span>${escapeHtml(state.authError)}</span><button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" id="closeAuthErr">Хаах</button></div>`
+        : "";
+
+      if (state.activeTab === "survey") {
+        if (state.step === 0) main.innerHTML = errBanner + renderStep0();
+        else if (state.step < 4) main.innerHTML = errBanner + renderSteps1to3();
+        else main.innerHTML = errBanner + renderResults();
+      } else if (state.activeTab === "history") {
+        main.innerHTML = errBanner + renderHistory();
+      } else {
+        main.innerHTML = errBanner + renderGuide();
+      }
+
+      if (state.authError) {
+        const cb = document.getElementById("closeAuthErr");
+        if (cb) cb.onclick = () => { state.authError = ""; renderAll(); };
+      }
+      bindEvents();
+    }
+
+    function renderStep0() {
+      const soums = state.input.aimag ? MONGOLIA_LOCATIONS[state.input.aimag] || [] : [];
+      let authBanner = "";
+      if (!state.user) {
+        authBanner = `
+          <div class="alert alert-muted" style="margin-top:20px;margin-bottom:0;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Бүртгүүлнэ үү</div>
+              <div style="font-size:0.82rem;color:#475569;">Google бүртгэлээрээ нэвтэрснээр дундаас нь орхисон ч таны хариултууд болон өмнөх үр дүнгүүд устахгүй.</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="step0SignIn">Google-ээр нэвтрэх</button>
+          </div>`;
+      } else if (state.draft && state.draft.currentStep > 0) {
+        authBanner = `
+          <div class="alert alert-info" style="margin-top:20px;margin-bottom:0;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Танд өмнө нь дутуу үлдээсэн судалгаа байна (${state.draft.currentStep}-р хэсэг)</div>
+              <div style="font-size:0.82rem;">${state.draft.aimag ? escapeHtml(state.draft.aimag) + " · " : ""}${escapeHtml(state.draft.studentGrade || "Анги сонгоогүй")} — орхисон газраасаа шууд үргэлжлүүлж болно.</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="resumeDraftBtn">Үргэлжлүүлэх →</button>
+          </div>`;
+      }
+
+      return `
+        <div class="hero-split">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <p style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-bottom:8px;">Монголын ЕБС, ЭШ ба Хөдөлмөрийн зах зээлд суурилсан</p>
+              <h1 style="font-size:clamp(1.65rem,3vw,2.25rem);font-weight:800;line-height:1.2;margin-bottom:12px;">Бодит Мэргэжил ба Их Сургууль Сонголтын Судалгаа</h1>
+              <p style="font-size:0.95rem;color:var(--text-secondary);">
+                Энэ судалгаа нь зөвхөн мөрөөдөл бус, чиний <strong>үнэхээр дуртай хичээл, чаддаг зүйл, бодит сонирхол</strong> болон Монгол Улсын хөдөлмөрийн зах зээлийн бодит эрэлт дээр үндэслэж тооцоолно.
+              </p>
+              ${authBanner}
+            </div>
+            <div class="roadmap-grid">
+              <div>
+                <div class="mono" style="font-size:0.75rem;font-weight:700;color:var(--primary);margin-bottom:4px;">01 / ХИЧЭЭЛ</div>
+                <div style="font-size:0.875rem;font-weight:700;margin-bottom:3px;">ЕБС-ийн бодит 12 хичээл</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Дуртай хичээл, дүнгийн түвшин болон ЭШ өгөх хичээлээ сонгоно.</div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:0.75rem;font-weight:700;color:var(--primary);margin-bottom:4px;">02 / СОНИРХОЛ</div>
+                <div style="font-size:0.875rem;font-weight:700;margin-bottom:3px;">Бодит хобби & орчин</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Амьдрал дээр яг юу хийх дуртай, ямар орчинд ажиллахыг тодорхойлно.</div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:0.75rem;font-weight:700;color:var(--primary);margin-bottom:4px;">03 / ҮР ДҮН</div>
+                <div style="font-size:0.875rem;font-weight:700;margin-bottom:3px;">ЭШ & Сургуулийн зөвлөмж</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Монголын тохирох их сургууль, коллеж ба зах зээлийн бодит байдал.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:4px;">Сурагчийн мэдээлэл</h2>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:18px;">Таны байршилд ойр их, дээд сургууль, коллежийн зөвлөмжийг гаргахад ашиглагдана.</p>
+
+              <div class="field">
+                <label for="inpStudentName">Сурагчийн нэр (заавал биш)</label>
+                <input id="inpStudentName" class="input" type="text" maxlength="120" value="${escapeHtml(state.input.studentName)}" placeholder="Жишээ нь: Бат-Эрдэнэ" />
+              </div>
+              <div class="field">
+                <label for="inpGrade">Анги <span class="req">*</span></label>
+                <select id="inpGrade" class="select">
+                  <option value="">Сонгох...</option>
+                  ${GRADE_OPTIONS.map((g) => `<option value="${escapeHtml(g)}" ${state.input.studentGrade === g ? "selected" : ""}>${escapeHtml(g)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label for="inpAimag">Аймаг / Нийслэл <span class="req">*</span></label>
+                <select id="inpAimag" class="select">
+                  <option value="">Аймаг эсвэл хот сонгох...</option>
+                  ${Object.keys(MONGOLIA_LOCATIONS).map((a) => `<option value="${escapeHtml(a)}" ${state.input.aimag === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label for="inpSoum">Сум / Дүүрэг <span class="req">*</span></label>
+                <select id="inpSoum" class="select" ${!state.input.aimag ? "disabled" : ""}>
+                  <option value="">${!state.input.aimag ? "Эхлээд аймаг/хотоо сонгоно уу" : state.input.aimag === "Улаанбаатар хот" ? "Дүүрэг сонгох..." : "Сум сонгох..."}</option>
+                  ${soums.map((s) => `<option value="${escapeHtml(s)}" ${state.input.soum === s ? "selected" : ""}>${escapeHtml(state.input.aimag === "Улаанбаатар хот" ? s : s + " сум")}</option>`).join("")}
+                </select>
+              </div>
+              ${state.errorMsg ? `<p class="err-text">${escapeHtml(state.errorMsg)}</p>` : ""}
+            </div>
+            <button type="button" class="btn btn-primary" id="startSurveyBtn" style="width:100%;margin-top:20px;">Судалгаа эхлүүлэх →</button>
+          </div>
+        </div>`;
+    }
+
+    function renderSteps1to3() {
+      const stepLabels = ["1. Бодит хичээл & ЭШ", "2. Бодит сонирхол", "3. Зан төлөв & Чадвар", "4. Бодит үр дүн"];
+      const ratedCount = REAL_SUBJECTS.filter((s) => typeof state.input.subjectRatings[s.id] === "number").length;
+      const favNames = state.input.favSubjects.map((id) => REAL_SUBJECTS.find((s) => s.id === id)?.name).filter(Boolean);
+      const eyeshNames = state.input.eyeshSubjects.map((id) => EYESH_SUBJECTS.find((e) => e.id === id)?.name).filter(Boolean);
+
+      let stageHtml = "";
+      if (state.step === 1) {
+        stageHtml = `
+          <div class="card">
+            <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:4px;">1-р хэсэг: Хичээлийн бодит үнэлгээ</h2>
+            <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:20px;">Өөрийнхөө сурлагын бодит байдлаар үнэн зөв тэмдэглээрэй. Энэ нь чамд хуурамч биш, бодит тохирох мэргэжил гаргахад хамгийн чухал.</p>
+
+            <div class="sub-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                <h3 style="font-size:1rem;font-weight:700;">1А. Хичээл бүр дээрх бодит сонирхол ба сурлагын түвшин</h3>
+                <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">${ratedCount}/12 үнэлсэн</span>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Хичээл бүрийн ард тохирох нэгийг сонгоно уу.</p>
+              ${REAL_SUBJECTS.map((sub) => {
+                const val = state.input.subjectRatings[sub.id];
+                const missed = state.errorMsg && typeof val !== "number";
+                return `
+                  <div class="subject-row ${missed ? "missed" : ""}">
+                    <span class="subject-name">${escapeHtml(sub.name)}</span>
+                    <div class="level-group">
+                      ${SUBJECT_LEVELS.map((l) => `
+                        <button type="button" class="pill-btn ${val === l.val ? "active" : ""}" data-rate="${sub.id}:${l.val}">${escapeHtml(l.label)}</button>
+                      `).join("")}
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+
+            <div class="sub-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                <h3 style="font-size:1rem;font-weight:700;">1Б. Хамгийн их ДУРТАЙ 1–4 хичээлээ сонгоно уу <span class="req">*</span></h3>
+                <span class="mono" style="font-size:0.78rem;font-weight:700;">${state.input.favSubjects.length}/4</span>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Зөвхөн дүн сайн гэхээс гадна суугаад хийхэд уйдахгүй, сонирхолтой санагддаг хичээлүүдээ дарна уу.</p>
+              <div class="check-grid">
+                ${REAL_SUBJECTS.map((sub) => {
+                  const active = state.input.favSubjects.includes(sub.id);
+                  return `<button type="button" class="check-card ${active ? "active" : ""}" data-toggle="favSubjects:${sub.id}:4"><span class="check-box">${active ? "✓" : ""}</span><span>${escapeHtml(sub.name)}</span></button>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                <h3 style="font-size:1rem;font-weight:700;">1В. Элсэлтийн шалгалт (ЭШ) өгөхөд хамгийн итгэлтэй 1–3 хичээл <span class="req">*</span></h3>
+                <span class="mono" style="font-size:0.78rem;font-weight:700;">${state.input.eyeshSubjects.length}/3</span>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Боловсролын Үнэлгээний Төвийн албан ёсны 10 хичээлээс бэлдэж чадах 1–3 хичээлээ сонгоно уу.</p>
+              <div class="check-grid-3">
+                ${EYESH_SUBJECTS.map((sub) => {
+                  const active = state.input.eyeshSubjects.includes(sub.id);
+                  return `<button type="button" class="check-card ${active ? "active" : ""}" data-toggle="eyeshSubjects:${sub.id}:3"><span class="check-box">${active ? "✓" : ""}</span><span>${escapeHtml(sub.name)}</span></button>`;
+                }).join("")}
+              </div>
+            </div>
+
+            ${state.limitNotice ? `<p class="warn-text">${escapeHtml(state.limitNotice)}</p>` : ""}
+            ${state.errorMsg ? `<p class="err-text">${escapeHtml(state.errorMsg)}</p>` : ""}
+
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px;">
+              <button type="button" class="btn btn-secondary" id="prevStepBtn">← Буцах</button>
+              <button type="button" class="btn btn-primary" id="nextStepBtn">Дараагийн хэсэг →</button>
+            </div>
+          </div>`;
+      } else if (state.step === 2) {
+        stageHtml = `
+          <div class="card">
+            <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:4px;">2-р хэсэг: Бодит сонирхол ба ажлын орчин</h2>
+            <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:20px;">Мэргэжил гэдэг өдөр бүр 8 цаг хийдэг ажил. Чи бодит амьдрал дээр яг юу хийх дуртай вэ?</p>
+
+            <div class="sub-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                <h3 style="font-size:1rem;font-weight:700;">2А. Бодит амьдрал дээр сонирхдог зүйлсээ сонго (2–6 ширхэг) <span class="req">*</span></h3>
+                <span class="mono" style="font-size:0.78rem;font-weight:700;">${state.input.hobbies.length}/6</span>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Үнэхээр хийж үзмээр санагддаг эсвэл одоо хийдэг зүйлсээ сонгоорой.</p>
+              <div class="check-grid">
+                ${REAL_HOBBIES.map((h) => {
+                  const active = state.input.hobbies.includes(h.id);
+                  return `<button type="button" class="check-card ${active ? "active" : ""}" data-toggle="hobbies:${h.id}:6"><span class="check-box">${active ? "✓" : ""}</span><span>${escapeHtml(h.label)}</span></button>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">2Б. Ирээдүйд ямар орчинд ажиллавал чи хамгийн жаргалтай байх вэ? <span class="req">*</span></h3>
+              ${WORK_ENV_QUESTIONS.map((q) => `
+                <div style="margin-bottom:18px;">
+                  <div style="font-size:0.9rem;font-weight:700;margin-bottom:8px;">${escapeHtml(q.title)}</div>
+                  <div class="radio-stack">
+                    ${q.options.map((o) => {
+                      const active = state.input[q.id] === o.val;
+                      return `
+                        <button type="button" class="radio-card ${active ? "active" : ""}" data-choice="${q.id}:${o.val}">
+                          <div class="radio-title">${escapeHtml(o.title)}</div>
+                          ${o.desc ? `<div class="radio-desc">${escapeHtml(o.desc)}</div>` : ""}
+                        </button>`;
+                    }).join("")}
+                  </div>
+                </div>`).join("")}
+            </div>
+
+            ${state.limitNotice ? `<p class="warn-text">${escapeHtml(state.limitNotice)}</p>` : ""}
+            ${state.errorMsg ? `<p class="err-text">${escapeHtml(state.errorMsg)}</p>` : ""}
+
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px;">
+              <button type="button" class="btn btn-secondary" id="prevStepBtn">← Буцах</button>
+              <button type="button" class="btn btn-primary" id="nextStepBtn">Дараагийн хэсэг →</button>
+            </div>
+          </div>`;
+      } else {
+        stageHtml = `
+          <div class="card">
+            <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:4px;">3-р хэсэг: Бодит зан төлөв ба чадвар</h2>
+            <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:20px;">Дараах бодит нөхцөл байдалд чи ихэвчлэн яаж ханддаг вэ?</p>
+
+            ${BEHAVIOR_QUESTIONS.map((q) => `
+              <div class="sub-block">
+                <div style="font-size:0.92rem;font-weight:700;margin-bottom:10px;">${escapeHtml(q.title)}</div>
+                <div class="radio-stack">
+                  ${q.options.map((o) => {
+                    const active = state.input[q.id] === o.val;
+                    return `
+                      <button type="button" class="radio-card ${active ? "active" : ""}" data-choice="${q.id}:${o.val}">
+                        <div class="radio-title">${escapeHtml(o.title)}</div>
+                        ${o.desc ? `<div class="radio-desc">${escapeHtml(o.desc)}</div>` : ""}
+                      </button>`;
+                  }).join("")}
+                </div>
+              </div>`).join("")}
+
+            ${state.errorMsg ? `<p class="err-text">${escapeHtml(state.errorMsg)}</p>` : ""}
+
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px;">
+              <button type="button" class="btn btn-secondary" id="prevStepBtn">← Буцах</button>
+              <button type="button" class="btn btn-primary" id="finishSurveyBtn">Бодит үр дүн гаргах →</button>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="progress-card">
+          <div class="progress-steps">
+            ${stepLabels.map((l, idx) => {
+              const n = idx + 1;
+              return `<span class="progress-step ${n === state.step ? "active" : n < state.step ? "done" : ""}">${escapeHtml(l)}</span>`;
+            }).join("")}
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${(state.step / 4) * 100}%"></div></div>
+        </div>
+
+        <div class="workspace-split">
+          <div>${stageHtml}</div>
+          <aside class="rail">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--surface-muted);">
+              <strong style="font-size:0.9rem;">Таны сонголтын товчоо</strong>
+              <span class="mono" style="font-size:0.75rem;font-weight:700;color:var(--primary);">Алхам ${state.step}/3</span>
+            </div>
+            <div style="font-size:0.82rem;">
+              <div style="font-weight:700;margin-bottom:4px;">${escapeHtml(state.input.studentName || "Сурагч")} · ${escapeHtml(state.input.studentGrade)}</div>
+              <div style="color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(state.input.aimag)}, ${escapeHtml(formatSoumLabel(state.input.aimag, state.input.soum))}</div>
+              <div style="padding-top:10px;border-top:1px solid var(--surface-muted);display:grid;gap:8px;font-size:0.78rem;">
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Хичээлийн үнэлгээ</span>
+                  <strong class="mono">${ratedCount}/12</strong>
+                </div>
+                <div>
+                  <div style="color:var(--text-muted);">Дуртай хичээл:</div>
+                  <div style="font-weight:600;">${favNames.length ? escapeHtml(favNames.join(", ")) : "Сонгоогүй байна"}</div>
+                </div>
+                <div>
+                  <div style="color:var(--text-muted);">ЭШ-ийн хичээл:</div>
+                  <div style="font-weight:600;">${eyeshNames.length ? escapeHtml(eyeshNames.join(", ")) : "Сонгоогүй байна"}</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Сонгосон сонирхол</span>
+                  <strong class="mono">${state.input.hobbies.length} ширхэг</strong>
+                </div>
+              </div>
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--surface-muted);">
+                ${state.user
+                  ? `<div id="railSyncStatus" style="font-size:0.78rem;color:var(--emerald);font-weight:600;">${state.draftSaveState === "saving" ? "Бүртгэлд хадгалж байна..." : "Таны бүртгэлд автоматаар хадгалагдаж байна"}</div>`
+                  : `<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Явцаа хадгалаад дараа үргэлжлүүлэх бол нэвтэрнэ үү.</div>
+                     <button type="button" class="btn btn-outline" id="railSignInBtn" style="width:100%;font-size:0.78rem;padding:8px;">Google-ээр нэвтрэх</button>`
+                }
+              </div>
+            </div>
+          </aside>
+        </div>`;
+    }
+
+    function renderResults() {
+      const inp = state.input;
+      const top3 = state.topCareers;
+      const greeting = inp.studentName.trim() || "Эрхэм сурагч";
+      const soumLabel = formatSoumLabel(inp.aimag, inp.soum);
+      const favNames = inp.favSubjects.map((id) => REAL_SUBJECTS.find((s) => s.id === id)?.name).filter(Boolean);
+      const eyeshNames = inp.eyeshSubjects.map((id) => EYESH_SUBJECTS.find((e) => e.id === id)?.name).filter(Boolean);
+      const hobbyLabels = inp.hobbies.map((id) => REAL_HOBBIES.find((h) => h.id === id)?.label).filter(Boolean);
+      const regTips = REGIONAL_UNI_TIPS[inp.aimag];
+      const isYoung = inp.studentGrade.includes("6–8") || inp.studentGrade.includes("9");
+
+      const saveBanner = !state.user
+        ? `<div class="alert alert-info no-print">
+             <div>
+               <div style="font-weight:700;">Үр дүнгээ өөрийн бүртгэлд хадгалж үлдээх үү?</div>
+               <div style="font-size:0.82rem;">Google бүртгэлээрээ нэвтэрснээр энэ үр дүн болон тэмдэглэл таны түүхэнд хадгалагдаж, дараа орж ирэхэд бэлэн байна.</div>
+             </div>
+             <button type="button" class="btn btn-primary" id="saveResultSignIn">Нэвтэрч хадгалах</button>
+           </div>`
+        : `<div class="alert alert-success no-print">
+             <span style="font-weight:600;">${state.isSavingResult ? "Таны үр дүнг өгөгдлийн санд хадгалж байна..." : "Энэ судалгааны үр дүн таны бүртгэлд хадгалагдсан."}</span>
+             <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem;" id="goHistoryFromRes">Хадгалсан түүх харах</button>
+           </div>`;
+
+      return `
+        ${saveBanner}
+        <div class="result-banner">
+          <div style="font-size:0.78rem;font-weight:700;color:#7dd3fc;">Бодит өгөгдөлд суурилсан дүгнэлт</div>
+          <h2>${escapeHtml(greeting)} (${escapeHtml(inp.studentGrade)}) — Чиний бодит дүгнэлт</h2>
+          <p style="font-size:0.92rem;color:#cbd5e1;">Хэт ерөнхий таамаг бус, чиний яг сонгосон дуртай хичээл, ЭШ өгөх хичээл, бодит сонирхол ба зан төлөв дээр тулгуурлан хамгийн бодитой 3 чиглэлийг гаргалаа.</p>
+          <div class="result-meta">
+            <span>${escapeHtml(inp.aimag)}, ${escapeHtml(soumLabel)}</span>
+            <span>·</span>
+            <span>Дуртай хичээл: ${escapeHtml(favNames.join(", "))}</span>
+            <span>·</span>
+            <span>ЭШ хичээл: ${escapeHtml(eyeshNames.join(", "))}</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Тохирлын харьцуулалт</h3>
+          ${top3.map((c, i) => `
+            <div style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;gap:12px;font-size:0.85rem;font-weight:600;">
+                <span>0${i + 1}. ${escapeHtml(c.title)}</span>
+                <span class="mono">${c.percent}%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${c.percent}%;background:${i === 0 ? "var(--primary)" : i === 1 ? "#0284c7" : "#94a3b8"};"></div></div>
+            </div>`).join("")}
+        </div>
+
+        <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:14px;">Чиний бодит өгөгдөлд хамгийн их тохирсон 3 мэргэжил</h3>
+        ${top3.map((c, i) => `
+          <div class="career-card ${i === 0 ? "top1" : ""}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;">
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:${i === 0 ? "var(--primary)" : "var(--text-muted)"};margin-bottom:4px;">
+                  ${i === 0 ? "01. Хамгийн бодит тохирол" : i === 1 ? "02. Хоёр дахь сонголт" : "03. Гурав дахь сонголт"}
+                </div>
+                <h4 style="font-size:1.2rem;font-weight:800;">${escapeHtml(c.title)}</h4>
+              </div>
+              <div class="match-badge mono">${c.percent}% тохирно</div>
+            </div>
+            <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(c.desc)}</p>
+            <div class="info-box info-green">
+              <strong style="display:block;margin-bottom:4px;">Яг чиний хариулт дээр үндэслэсэн шалтгаан:</strong>
+              <ul style="padding-left:18px;">${c.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+            </div>
+            ${c.warnings.length ? `<div class="info-box info-warn"><strong>Шударга анхааруулга: </strong>${escapeHtml(c.warnings.join(" "))}</div>` : ""}
+            <div class="info-box info-gray grid-2">
+              <div><strong style="display:block;color:var(--text);margin-bottom:2px;">ЭШ-ийн бодит шаардлага:</strong>${escapeHtml(c.eyeshText)}</div>
+              <div><strong style="display:block;color:var(--text);margin-bottom:2px;">Монголын зах зээлийн бодит байдал (2026):</strong>${escapeHtml(c.marketReality)}</div>
+            </div>
+            <div class="info-box info-sky" style="margin-bottom:0;">
+              <strong style="display:block;color:var(--sky);margin-bottom:6px;">Суралцахад тохиромжтой Монголын их, дээд сургууль / коллеж:</strong>
+              <ul style="padding-left:18px;">${c.universities.map((u) => `<li>${escapeHtml(u)}</li>`).join("")}</ul>
+            </div>
+          </div>`).join("")}
+
+        <div class="info-box info-green" style="padding:20px;margin-bottom:20px;">
+          <h3 style="font-size:1.02rem;font-weight:800;margin-bottom:8px;">Байршлын зөвлөмж: ${escapeHtml(inp.aimag)}, ${escapeHtml(soumLabel)}</h3>
+          ${inp.aimag === "Улаанбаатар хот"
+            ? `<p>${escapeHtml(regTips[0])}</p>`
+            : regTips
+            ? `<p>Улаанбаатар хотоос гадна өөрийн аймагтаа дараах сургууль, коллежийг судалж болно:</p><ul style="padding-left:18px;margin:8px 0;">${regTips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+            : `<p>Таны аймагтай ойр зэргэлдээ аймгуудын (Дархан-Уул, Орхон, Ховд, Завхан, Дорнод, Архангай, Говь-Алтай, Дорноговь) улсын сургуулийн салбарууд болон Улаанбаатар хотын их сургуулиудад суралцах боломжтой.</p>`
+          }
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;">Чиний сонгосон бодит суурь</h3>
+            <p style="font-size:0.875rem;margin-bottom:6px;"><strong>Дуртай хичээлүүд: </strong>${escapeHtml(favNames.join(", "))}</p>
+            <p style="font-size:0.875rem;margin-bottom:8px;"><strong>ЭШ өгөх хичээлүүд: </strong>${escapeHtml(eyeshNames.join(", "))}</p>
+            <div style="font-size:0.875rem;"><strong>Сонгосон сонирхол:</strong><ul style="padding-left:18px;margin-top:4px;">${hobbyLabels.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;">Бодит зөвлөмж (Дараагийн алхам)</h3>
+            <ul style="padding-left:18px;font-size:0.875rem;display:grid;gap:8px;">
+              <li><strong>Суурь хичээл ба ЭШ: </strong>${isYoung ? "Одооноос" : "Яаралтай"} <strong>${escapeHtml(top3[0]?.eyeshText || "")}</strong> дээр төвлөрч давтлага хий. Заавал өгдөг Монгол хэл бичгийн шалгалт (МХБШ)-аа мөн бэлдээрэй.</li>
+              <li>${inp.studyHabit === "practical" ? "Чи онолоос илүү практик ур чадвар хурдан эзэмших сонирхолтой тул <strong>ШУТИС-КООСЭН, Шинэ Монгол КООСЭН эсвэл Политехник коллежүүдийг</strong> заавал судлаарай." : "Их сургуульд орохын өмнө өөрийн сонирхсон чиглэлийн хүнтэй 1 өдөр ярилцаж бодит ажлын өдөр хэрхэн өнгөрдгийг судлаарай."}</li>
+              <li><strong>Тэтгэлэг судлах: </strong>Засгийн газрын \"Тэргүүлэх эрэлттэй мэргэжил\" ангилалд ордог эсэхийг Боловсролын Зээлийн Сангаас шалгаарай.</li>
+            </ul>
+          </div>
+        </div>
+
+        ${state.user && state.activeSubmissionId ? `
+          <div class="card no-print" style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="personalNoteInput" style="font-size:0.9rem;font-weight:700;">Миний хувийн тэмдэглэл</label>
+              <span class="mono" id="noteCharCount" style="font-size:0.75rem;color:var(--text-muted);">${state.activeSubmissionNote.length}/500</span>
+            </div>
+            <textarea id="personalNoteInput" class="textarea" rows="3" maxlength="500" placeholder="Бэлдэх хичээл, сонирхсон сургуулиа энд тэмдэглээд хадгалаарай...">${escapeHtml(state.activeSubmissionNote)}</textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+              <span id="noteSaveFeedback" style="font-size:0.8rem;color:var(--emerald);font-weight:600;"></span>
+              <button type="button" class="btn btn-primary" id="saveNoteBtn">Тэмдэглэл хадгалах</button>
+            </div>
+          </div>` : ""}
+
+        <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="resetSurveyBtn">Дахин бөглөх</button>
+            <button type="button" class="btn btn-outline" id="copySummaryBtn">Үр дүн хуулах</button>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="window.print()">Хэвлэх / PDF хадгалах</button>
+        </div>`;
+    }
+
+    function renderHistory() {
+      if (!state.user) {
+        return `
+          <div class="card" style="max-width:640px;margin:0 auto;text-align:center;padding:40px 24px;">
+            <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">Миний хадгалсан түүх ба ноорог</h2>
+            <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:24px;">Та Google бүртгэлээрээ нэвтэрснээр бөглөж эхэлсэн судалгаагаа хадгалаад дараа үргэлжлүүлэх, мөн өмнө нь гаргасан бүх мэргэжлийн үр дүн болон хувийн тэмдэглэлээ хэзээ ч эргэн харах боломжтой.</p>
+            <button type="button" class="btn btn-primary" id="histSignInBtn">Google-ээр нэвтэрч түүхээ харах</button>
+          </div>`;
+      }
+
+      const formatTs = (ts) => ts && typeof ts.toDate === "function"
+        ? ts.toDate().toLocaleString("mn-MN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+        : "Саяхан";
+
+      const draftBox = state.draft && state.draft.currentStep > 0 && state.draft.currentStep < 4 ? `
+        <div class="alert alert-info" style="margin-bottom:20px;">
+          <div>
+            <div style="font-size:0.75rem;font-weight:700;">Дутуу үлдээсэн судалгаа (Ноорог)</div>
+            <div style="font-size:1rem;font-weight:800;">${state.draft.currentStep}-р хэсэгт зогссон байна</div>
+            <div style="font-size:0.8rem;">${escapeHtml(state.draft.studentGrade || "Анги сонгоогүй")} · ${escapeHtml(state.draft.aimag || "")} · Хадгалсан: ${escapeHtml(formatTs(state.draft.updatedAt))}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-primary" id="histResumeDraft">Үргэлжлүүлэх</button>
+            ${state.confirmDiscardDraft
+              ? `<button type="button" class="btn btn-danger" id="confirmDiscardYes">Тийм, устга</button><button type="button" class="btn btn-outline" id="confirmDiscardNo">Болих</button>`
+              : `<button type="button" class="btn btn-outline" id="askDiscardDraft">Устгах</button>`}
+          </div>
+        </div>` : "";
+
+      const listHtml = state.submissions.length === 0 ? `
+        <div class="card" style="text-align:center;padding:36px;">
+          <h3 style="font-weight:700;margin-bottom:6px;">Одоогоор дуусгасан судалгаа алга</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:16px;">Та эхний судалгаагаа бөглөж дуусгахад үр дүн тань автоматаар энд хадгалагдана.</p>
+          <button type="button" class="btn btn-primary" id="histStartNew2">Судалгаа бөглөх</button>
+        </div>` : state.submissions.map((sub) => {
+          const items = (sub.topCareerIds || []).map((cid, idx) => {
+            const c = CAREERS.find((x) => x.id === cid);
+            return { title: c ? c.title : cid, pct: sub.topCareerPercents?.[idx] ?? 0 };
+          });
+          return `
+            <div class="card" style="margin-bottom:14px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
+                <div style="flex:1;min-width:240px;">
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">
+                    <span class="mono">${escapeHtml(formatTs(sub.createdAt))}</span> · ${escapeHtml(sub.studentGrade)} · ${escapeHtml(sub.aimag)}, ${escapeHtml(formatSoumLabel(sub.aimag, sub.soum))}
+                  </div>
+                  <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:10px;">${sub.studentName ? escapeHtml(sub.studentName) + " — " : ""}${escapeHtml(items[0]?.title || "Судалгааны үр дүн")}</h3>
+                  ${items.map((it, idx) => `
+                    <div style="display:flex;justify-content:space-between;gap:12px;background:var(--bg);padding:6px 12px;border-radius:8px;font-size:0.85rem;margin-bottom:6px;">
+                      <span>${idx + 1}. ${escapeHtml(it.title)}</span>
+                      <strong class="mono" style="color:var(--emerald);">${it.pct}%</strong>
+                    </div>`).join("")}
+                  ${sub.note ? `<p style="font-size:0.82rem;color:var(--text-secondary);margin-top:8px;"><strong>Тэмдэглэл: </strong>${escapeHtml(sub.note)}</p>` : ""}
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+                  <button type="button" class="btn btn-primary" data-open-sub="${sub.id}">Дэлгэрэнгүй үзэх →</button>
+                  ${state.confirmDeleteId === sub.id
+                    ? `<div style="display:flex;gap:6px;"><button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:0.78rem;" data-del-yes="${sub.id}">Устгах</button><button type="button" class="btn btn-secondary" style="padding:6px 10px;font-size:0.78rem;" id="delCancelBtn">Болих</button></div>`
+                    : `<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-del-ask="${sub.id}">Устгах</button>`}
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+      return `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+          <div>
+            <h2 style="font-size:1.5rem;font-weight:800;">Миний хадгалсан түүх</h2>
+            <p style="font-size:0.875rem;color:var(--text-muted);">${escapeHtml(state.user.displayName || state.user.email)} · Нийт ${state.submissions.length} судалгаа хадгалагдсан</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="histStartNew">Шинэ судалгаа эхлүүлэх →</button>
+        </div>
+        ${draftBox}
+        ${listHtml}`;
+    }
+
+    function renderGuide() {
+      const filtered = CAREERS.filter((c) => {
+        const s = state.guideSearch.trim().toLowerCase();
+        const matchS = !s || c.title.toLowerCase().includes(s) || c.desc.toLowerCase().includes(s) || c.universities.some((u) => u.toLowerCase().includes(s));
+        const matchE = state.guideEyesh === "all" || c.eyeshReq.includes(state.guideEyesh);
+        return matchS && matchE;
+      });
+      const reg = REGIONAL_UNI_TIPS[state.guideAimag];
+
+      return `
+        <div class="card" style="margin-bottom:20px;">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">ЭШ-ийн шаардлага ба Монголын Их, Дээд Сургуулийн лавлах</h2>
+          <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:18px;">Мэргэжил бүрийн ЭШ-ийн суурь хичээл, 2026 оны хөдөлмөрийн зах зээлийн бодит байдал болон аймаг орон нутагт суралцах боломжуудыг шүүж хараарай.</p>
+
+          <div class="sub-block" style="background:var(--bg);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+              <strong style="font-size:0.875rem;">Аймаг / Нийслэлийн их сургууль, коллеж харах:</strong>
+              <select id="guideAimagSel" class="select" style="width:auto;min-width:220px;">
+                ${Object.keys(MONGOLIA_LOCATIONS).map((a) => `<option value="${escapeHtml(a)}" ${state.guideAimag === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
+              </select>
+            </div>
+            ${reg
+              ? `<ul style="padding-left:18px;font-size:0.875rem;color:var(--text-secondary);">${reg.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+              : `<p style="font-size:0.875rem;color:var(--text-secondary);">Энэ аймагтай ойр зэргэлдээ аймгуудын (Дархан-Уул, Орхон, Ховд, Завхан, Дорнод, Архангай, Говь-Алтай, Дорноговь) улсын сургуулийн салбарууд болон Улаанбаатар хотын их сургуулиудад суралцах боломжтой.</p>`}
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <input id="guideSearchInp" class="input" style="flex:1;min-width:220px;" type="text" value="${escapeHtml(state.guideSearch)}" placeholder="Мэргэжил эсвэл их сургуулийн нэрээр хайх..." />
+            <select id="guideEyeshSel" class="select" style="width:auto;min-width:200px;">
+              <option value="all">Бүх ЭШ хичээлээр (${CAREERS.length})</option>
+              ${EYESH_SUBJECTS.map((s) => `<option value="${s.id}" ${state.guideEyesh === s.id ? "selected" : ""}>ЭШ: ${escapeHtml(s.name)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        ${filtered.map((c) => `
+          <div class="card" style="margin-bottom:14px;">
+            <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:6px;">${escapeHtml(c.title)}</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(c.desc)}</p>
+            <div class="info-box info-gray grid-2">
+              <div><strong>ЭШ шаардлага:</strong><div>${escapeHtml(c.eyeshText)}</div></div>
+              <div><strong>Зах зээлийн эрэлт (2026):</strong><div>${escapeHtml(c.marketReality)}</div></div>
+            </div>
+            <div style="font-size:0.85rem;">
+              <strong style="color:var(--sky);display:block;margin-bottom:4px;">Суралцаж болох сургуулиуд:</strong>
+              <ul style="padding-left:18px;">${c.universities.map((u) => `<li>${escapeHtml(u)}</li>`).join("")}</ul>
+            </div>
+          </div>`).join("")}`;
+    }
+
+    function bindEvents() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el[ev] = fn; };
+
+      bind("step0SignIn", "onclick", doSignIn);
+      bind("railSignInBtn", "onclick", doSignIn);
+      bind("histSignInBtn", "onclick", doSignIn);
+      bind("saveResultSignIn", "onclick", () => { pendingGuestSave = { input: state.input, topCareers: state.topCareers }; doSignIn(); });
+
+      bind("inpStudentName", "oninput", (e) => { state.input.studentName = e.target.value; state.hasLocalEdits = true; state.errorMsg = ""; scheduleDraftSave(); });
+      bind("inpGrade", "onchange", (e) => { state.input.studentGrade = e.target.value; state.hasLocalEdits = true; state.errorMsg = ""; scheduleDraftSave(); });
+      bind("inpAimag", "onchange", (e) => { state.input.aimag = e.target.value; state.input.soum = ""; state.hasLocalEdits = true; state.errorMsg = ""; scheduleDraftSave(); renderAll(); });
+      bind("inpSoum", "onchange", (e) => { state.input.soum = e.target.value; state.hasLocalEdits = true; state.errorMsg = ""; scheduleDraftSave(); });
+
+      bind("startSurveyBtn", "onclick", () => {
+        if (!state.input.studentGrade || !state.input.aimag || !state.input.soum) {
+          state.errorMsg = "Анги болон оршин суугаа аймаг (нийслэл), сум (дүүрэг)-аа сонгоно уу.";
+          renderAll();
+          return;
+        }
+        state.errorMsg = "";
+        state.step = 1;
+        if (state.user) saveDraftToDb(state.user.uid, 1, state.input);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderAll();
+      });
+
+      bind("resumeDraftBtn", "onclick", resumeDraft);
+      bind("histResumeDraft", "onclick", resumeDraft);
+
+      document.querySelectorAll("[data-rate]").forEach((btn) => {
+        btn.onclick = () => {
+          const [sid, valStr] = btn.dataset.rate.split(":");
+          state.input.subjectRatings[sid] = parseInt(valStr, 10);
+          state.hasLocalEdits = true;
+          state.errorMsg = "";
+          scheduleDraftSave();
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.onclick = () => {
+          const [field, val, maxStr] = btn.dataset.toggle.split(":");
+          const max = parseInt(maxStr, 10);
+          state.limitNotice = "";
+          state.errorMsg = "";
+          const arr = state.input[field];
+          if (arr.includes(val)) {
+            state.input[field] = arr.filter((x) => x !== val);
+          } else if (arr.length >= max) {
+            state.limitNotice = `Дээд тал нь ${max} сонголт хийх боломжтой.`;
+          } else {
+            state.input[field] = [...arr, val];
+          }
+          state.hasLocalEdits = true;
+          scheduleDraftSave();
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("[data-choice]").forEach((btn) => {
+        btn.onclick = () => {
+          const [field, val] = btn.dataset.choice.split(":");
+          state.input[field] = val;
+          state.hasLocalEdits = true;
+          state.errorMsg = "";
+          scheduleDraftSave();
+          renderAll();
+        };
+      });
+
+      bind("prevStepBtn", "onclick", () => {
+        state.errorMsg = "";
+        state.step = Math.max(0, state.step - 1);
+        if (state.user) saveDraftToDb(state.user.uid, state.step, state.input);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderAll();
+      });
+
+      bind("nextStepBtn", "onclick", () => {
+        state.limitNotice = "";
+        if (state.step === 1) {
+          const allRated = REAL_SUBJECTS.every((s) => typeof state.input.subjectRatings[s.id] === "number");
+          if (!allRated || !state.input.favSubjects.length || !state.input.eyeshSubjects.length) {
+            state.errorMsg = "Бүх 12 хичээлийн түвшинг бөглөж, дор хаяж 1 дуртай хичээл болон 1 ЭШ-ийн хичээл сонгоно уу.";
+            renderAll();
+            return;
+          }
+          state.step = 2;
+        } else if (state.step === 2) {
+          if (state.input.hobbies.length < 2 || !state.input.envType || !state.input.stability) {
+            state.errorMsg = "Бодит сонирхлоос дор хаяж 2-ыг сонгож, ажлын орчны асуултуудад хариулна уу.";
+            renderAll();
+            return;
+          }
+          state.step = 3;
+        }
+        state.errorMsg = "";
+        if (state.user) saveDraftToDb(state.user.uid, state.step, state.input);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderAll();
+      });
+
+      bind("finishSurveyBtn", "onclick", async () => {
+        if (!state.input.problemSolve || !state.input.teamRole || !state.input.strength || !state.input.studyHabit) {
+          state.errorMsg = "Бүх асуултад хариулна уу.";
+          renderAll();
+          return;
+        }
+        state.errorMsg = "";
+        state.topCareers = evaluateCareers(state.input).slice(0, 3);
+        state.activeSubmissionId = null;
+        state.activeSubmissionNote = "";
+        state.step = 4;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (state.user) {
+          state.isSavingResult = true;
+          renderAll();
+          try {
+            state.activeSubmissionId = await saveSubmissionToDb(state.user.uid, state.input, state.topCareers);
+            await clearDraftFromDb(state.user.uid);
+          } finally {
+            state.isSavingResult = false;
+          }
+        }
+        renderAll();
+      });
+
+      bind("goHistoryFromRes", "onclick", () => { state.activeTab = "history"; renderAll(); });
+      bind("resetSurveyBtn", "onclick", resetSurvey);
+      bind("histStartNew", "onclick", resetSurvey);
+      bind("histStartNew2", "onclick", resetSurvey);
+
+      bind("copySummaryBtn", "onclick", () => {
+        const inp = state.input;
+        const favNames = inp.favSubjects.map((id) => REAL_SUBJECTS.find((s) => s.id === id)?.name).filter(Boolean);
+        const eyeshNames = inp.eyeshSubjects.map((id) => EYESH_SUBJECTS.find((e) => e.id === id)?.name).filter(Boolean);
+        const text = `БОДИТ МЭРГЭЖИЛ СОНГОЛТЫН ҮР ДҮН\nСурагч: ${inp.studentName || "Эрхэм сурагч"} (${inp.studentGrade})\nХаяг: ${inp.aimag}, ${formatSoumLabel(inp.aimag, inp.soum)}\nДуртай хичээл: ${favNames.join(", ")}\nЭШ: ${eyeshNames.join(", ")}\n\n` +
+          state.topCareers.map((c, idx) => `${idx + 1}. ${c.title} (${c.percent}%)\n   - ЭШ: ${c.eyeshText}\n   - Шалтгаан: ${c.reasons.join(" ")}`).join("\n\n");
+        navigator.clipboard.writeText(text).then(() => {
+          const b = document.getElementById("copySummaryBtn");
+          if (b) { b.textContent = "Хуулагдлаа ✓"; setTimeout(() => { b.textContent = "Үр дүн хуулах"; }, 2000); }
+        });
+      });
+
+      bind("personalNoteInput", "oninput", (e) => {
+        state.activeSubmissionNote = e.target.value;
+        const c = document.getElementById("noteCharCount");
+        if (c) c.textContent = `${e.target.value.length}/500`;
+      });
+
+      bind("saveNoteBtn", "onclick", async () => {
+        if (!state.user || !state.activeSubmissionId) return;
+        const fb = document.getElementById("noteSaveFeedback");
+        try {
+          await updateDoc(doc(db, "users", state.user.uid, "submissions", state.activeSubmissionId), {
+            note: clampStr(state.activeSubmissionNote, 500),
+            updatedAt: serverTimestamp(),
+          });
+          if (fb) fb.textContent = "Тэмдэглэл хадгалагдлаа.";
+        } catch (e) {
+          handleFirestoreError(e, "update", `users/${state.user.uid}/submissions/${state.activeSubmissionId}`);
+        }
+      });
+
+      bind("askDiscardDraft", "onclick", () => { state.confirmDiscardDraft = true; renderAll(); });
+      bind("confirmDiscardNo", "onclick", () => { state.confirmDiscardDraft = false; renderAll(); });
+      bind("confirmDiscardYes", "onclick", async () => {
+        state.confirmDiscardDraft = false;
+        if (state.user) await clearDraftFromDb(state.user.uid);
+        renderAll();
+      });
+
+      document.querySelectorAll("[data-open-sub]").forEach((btn) => {
+        btn.onclick = () => {
+          const sub = state.submissions.find((x) => x.id === btn.dataset.openSub);
+          if (!sub) return;
+          state.input = {
+            studentName: sub.studentName || "",
+            studentGrade: sub.studentGrade || "",
+            aimag: sub.aimag || "",
+            soum: sub.soum || "",
+            subjectRatings: sub.subjectRatings || {},
+            favSubjects: sub.favSubjects || [],
+            eyeshSubjects: sub.eyeshSubjects || [],
+            hobbies: sub.hobbies || [],
+            envType: sub.envType || "",
+            stability: sub.stability || "",
+            problemSolve: sub.problemSolve || "",
+            teamRole: sub.teamRole || "",
+            strength: sub.strength || "",
+            studyHabit: sub.studyHabit || "",
+          };
+          const ev = evaluateCareers(state.input);
+          const ordered = (sub.topCareerIds || []).map((cid, i) => {
+            const f = ev.find((x) => x.id === cid);
+            return f ? { ...f, percent: sub.topCareerPercents?.[i] ?? f.percent } : null;
+          }).filter(Boolean);
+          state.topCareers = ordered.length ? ordered : ev.slice(0, 3);
+          state.activeSubmissionId = sub.id;
+          state.activeSubmissionNote = sub.note || "";
+          state.hasLocalEdits = false;
+          state.step = 4;
+          state.activeTab = "survey";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          renderAll();
+        };
+      });
+
+      document.querySelectorAll("[data-del-ask]").forEach((btn) => {
+        btn.onclick = () => { state.confirmDeleteId = btn.dataset.delAsk; renderAll(); };
+      });
+      bind("delCancelBtn", "onclick", () => { state.confirmDeleteId = null; renderAll(); });
+      document.querySelectorAll("[data-del-yes]").forEach((btn) => {
+        btn.onclick = async () => {
+          const id = btn.dataset.delYes;
+          state.confirmDeleteId = null;
+          if (state.user) {
+            try {
+              await deleteDoc(doc(db, "users", state.user.uid, "submissions", id));
+            } catch (e) {
+              handleFirestoreError(e, "delete", `users/${state.user.uid}/submissions/${id}`);
+            }
+          }
+        };
+      });
+
+      bind("guideAimagSel", "onchange", (e) => { state.guideAimag = e.target.value; renderAll(); });
+      bind("guideEyeshSel", "onchange", (e) => { state.guideEyesh = e.target.value; renderAll(); });
+      bind("guideSearchInp", "oninput", (e) => {
+        state.guideSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderAll();
+        const el = document.getElementById("guideSearchInp");
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+    }
+
+    function resumeDraft() {
+      if (!state.draft) return;
+      const d = state.draft;
+      state.input = {
+        studentName: d.studentName || "",
+        studentGrade: d.studentGrade || "",
+        aimag: d.aimag || "",
+        soum: d.soum || "",
+        subjectRatings: d.subjectRatings || {},
+        favSubjects: d.favSubjects || [],
+        eyeshSubjects: d.eyeshSubjects || [],
+        hobbies: d.hobbies || [],
+        envType: d.envType || "",
+        stability: d.stability || "",
+        problemSolve: d.problemSolve || "",
+        teamRole: d.teamRole || "",
+        strength: d.strength || "",
+        studyHabit: d.studyHabit || "",
+      };
+      state.hasLocalEdits = true;
+      state.step = d.currentStep >= 1 && d.currentStep <= 3 ? d.currentStep : 1;
+      state.activeTab = "survey";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderAll();
+    }
+
+    async function resetSurvey() {
+      state.hasLocalEdits = false;
+      state.activeSubmissionId = null;
+      state.activeSubmissionNote = "";
+      state.topCareers = [];
+      state.errorMsg = "";
+      state.limitNotice = "";
+      const prev = state.input;
+      state.input = {
+        ...emptyInput(),
+        studentName: state.user ? prev.studentName : "",
+        studentGrade: state.user ? prev.studentGrade : "",
+        aimag: state.user ? prev.aimag : "",
+        soum: state.user ? prev.soum : "",
+      };
+      state.step = 0;
+      state.activeTab = "survey";
+      if (state.user) await clearDraftFromDb(state.user.uid);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
