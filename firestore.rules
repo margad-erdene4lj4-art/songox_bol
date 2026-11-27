@@ -1,0 +1,259 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isStringBounded(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isRatingValueValid(ratings, key) {
+      return !(key in ratings) || (ratings[key] is int && ratings[key] >= 0 && ratings[key] <= 3);
+    }
+
+    function isValidSubjectRatings(ratings) {
+      return ratings is map
+        && ratings.keys().hasOnly(['math', 'it', 'phys', 'chem', 'bio', 'mon', 'eng', 'soc', 'hist', 'geo', 'art', 'pe'])
+        && isRatingValueValid(ratings, 'math')
+        && isRatingValueValid(ratings, 'it')
+        && isRatingValueValid(ratings, 'phys')
+        && isRatingValueValid(ratings, 'chem')
+        && isRatingValueValid(ratings, 'bio')
+        && isRatingValueValid(ratings, 'mon')
+        && isRatingValueValid(ratings, 'eng')
+        && isRatingValueValid(ratings, 'soc')
+        && isRatingValueValid(ratings, 'hist')
+        && isRatingValueValid(ratings, 'geo')
+        && isRatingValueValid(ratings, 'art')
+        && isRatingValueValid(ratings, 'pe');
+    }
+
+    function isValidBoundedStringList(arr, minSize, maxSize) {
+      return arr is list
+        && arr.size() >= minSize
+        && arr.size() <= maxSize
+        && (arr.size() < 1 || isStringBounded(arr[0], 1, 40))
+        && (arr.size() < 2 || isStringBounded(arr[1], 1, 40))
+        && (arr.size() < 3 || isStringBounded(arr[2], 1, 40))
+        && (arr.size() < 4 || isStringBounded(arr[3], 1, 40))
+        && (arr.size() < 5 || isStringBounded(arr[4], 1, 40))
+        && (arr.size() < 6 || isStringBounded(arr[5], 1, 40));
+    }
+
+    function isValidBoundedIntList(arr, minSize, maxSize) {
+      return arr is list
+        && arr.size() >= minSize
+        && arr.size() <= maxSize
+        && (arr.size() < 1 || (arr[0] is int && arr[0] >= 0 && arr[0] <= 100))
+        && (arr.size() < 2 || (arr[1] is int && arr[1] >= 0 && arr[1] <= 100))
+        && (arr.size() < 3 || (arr[2] is int && arr[2] >= 0 && arr[2] <= 100));
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'studentName', 'studentGrade', 'aimag', 'soum', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isStringBounded(data.email, 3, 160)
+        && data.email == request.auth.token.email
+        && (!('displayName' in data) || isStringBounded(data.displayName, 0, 120))
+        && (!('studentName' in data) || isStringBounded(data.studentName, 0, 120))
+        && (!('studentGrade' in data) || isStringBounded(data.studentGrade, 0, 40))
+        && (!('aimag' in data) || isStringBounded(data.aimag, 0, 60))
+        && (!('soum' in data) || isStringBounded(data.soum, 0, 60))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSurveyDraft(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'currentStep', 'studentName', 'studentGrade', 'aimag', 'soum',
+          'subjectRatings', 'favSubjects', 'eyeshSubjects', 'hobbies',
+          'envType', 'stability', 'problemSolve', 'teamRole', 'strength', 'studyHabit',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'currentStep', 'studentName', 'studentGrade', 'aimag', 'soum',
+          'subjectRatings', 'favSubjects', 'eyeshSubjects', 'hobbies',
+          'envType', 'stability', 'problemSolve', 'teamRole', 'strength', 'studyHabit',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.currentStep is int && data.currentStep >= 0 && data.currentStep <= 4
+        && isStringBounded(data.studentName, 0, 120)
+        && isStringBounded(data.studentGrade, 0, 40)
+        && isStringBounded(data.aimag, 0, 60)
+        && isStringBounded(data.soum, 0, 60)
+        && isValidSubjectRatings(data.subjectRatings)
+        && isValidBoundedStringList(data.favSubjects, 0, 4)
+        && isValidBoundedStringList(data.eyeshSubjects, 0, 3)
+        && isValidBoundedStringList(data.hobbies, 0, 6)
+        && isStringBounded(data.envType, 0, 30)
+        && isStringBounded(data.stability, 0, 30)
+        && isStringBounded(data.problemSolve, 0, 30)
+        && isStringBounded(data.teamRole, 0, 30)
+        && isStringBounded(data.strength, 0, 30)
+        && isStringBounded(data.studyHabit, 0, 30)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSurveySubmission(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'status', 'studentName', 'studentGrade', 'aimag', 'soum',
+          'subjectRatings', 'favSubjects', 'eyeshSubjects', 'hobbies',
+          'envType', 'stability', 'problemSolve', 'teamRole', 'strength', 'studyHabit',
+          'topCareerIds', 'topCareerPercents', 'note', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'status', 'studentName', 'studentGrade', 'aimag', 'soum',
+          'subjectRatings', 'favSubjects', 'eyeshSubjects', 'hobbies',
+          'envType', 'stability', 'problemSolve', 'teamRole', 'strength', 'studyHabit',
+          'topCareerIds', 'topCareerPercents', 'note', 'createdAt', 'updatedAt'
+        ])
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.status == 'completed'
+        && isStringBounded(data.studentName, 0, 120)
+        && isStringBounded(data.studentGrade, 1, 40)
+        && isStringBounded(data.aimag, 1, 60)
+        && isStringBounded(data.soum, 1, 60)
+        && isValidSubjectRatings(data.subjectRatings)
+        && isValidBoundedStringList(data.favSubjects, 1, 4)
+        && isValidBoundedStringList(data.eyeshSubjects, 1, 3)
+        && isValidBoundedStringList(data.hobbies, 2, 6)
+        && isStringBounded(data.envType, 1, 30)
+        && isStringBounded(data.stability, 1, 30)
+        && isStringBounded(data.problemSolve, 1, 30)
+        && isStringBounded(data.teamRole, 1, 30)
+        && isStringBounded(data.strength, 1, 30)
+        && isStringBounded(data.studyHabit, 1, 30)
+        && isValidBoundedStringList(data.topCareerIds, 1, 3)
+        && isValidBoundedIntList(data.topCareerPercents, 1, 3)
+        && isStringBounded(data.note, 0, 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'studentName', 'studentGrade', 'aimag', 'soum', 'updatedAt']);
+
+      allow delete: if false;
+
+      match /drafts/{draftId} {
+        allow get: if isValidId(userId) && isValidId(draftId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(draftId)
+          && isOwner(userId)
+          && draftId == 'current'
+          && isValidSurveyDraft(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(draftId)
+          && isOwner(userId)
+          && draftId == 'current'
+          && isValidSurveyDraft(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'currentStep', 'studentName', 'studentGrade', 'aimag', 'soum',
+            'subjectRatings', 'favSubjects', 'eyeshSubjects', 'hobbies',
+            'envType', 'stability', 'problemSolve', 'teamRole', 'strength', 'studyHabit', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(draftId)
+          && isOwner(userId);
+      }
+
+      match /submissions/{submissionId} {
+        allow get: if isValidId(userId) && isValidId(submissionId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(submissionId)
+          && isOwner(userId)
+          && isValidSurveySubmission(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(submissionId)
+          && isOwner(userId)
+          && isValidSurveySubmission(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().status == existing().status
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['note', 'updatedAt'])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(submissionId)
+          && isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile of an authenticated student storing their identity and saved demographic context.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Google account display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Authenticated user email (PII, owner-only read)."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional student name used in the survey."
+        },
+        "studentGrade": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Current school grade level."
+        },
+        "aimag": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Aimag or Ulaanbaatar city."
+        },
+        "soum": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Soum or district."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "SurveyDraft": {
+      "title": "SurveyDraft",
+      "description": "In-progress survey state auto-saved per user so they can resume across sessions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "currentStep": {
+          "type": "integer",
+          "description": "Current screen step from 0 to 4."
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentGrade": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "aimag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "soum": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "subjectRatings": {
+          "type": "object",
+          "description": "Map of subject IDs to integer ratings (0-3)."
+        },
+        "favSubjects": {
+          "type": "array",
+          "description": "Up to 4 favorite subject IDs."
+        },
+        "eyeshSubjects": {
+          "type": "array",
+          "description": "Up to 3 EYESH exam subject IDs."
+        },
+        "hobbies": {
+          "type": "array",
+          "description": "Up to 6 selected real-life hobby IDs."
+        },
+        "envType": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "stability": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "problemSolve": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "teamRole": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "strength": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "studyHabit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "currentStep",
+        "studentName",
+        "studentGrade",
+        "aimag",
+        "soum",
+        "subjectRatings",
+        "favSubjects",
+        "eyeshSubjects",
+        "hobbies",
+        "envType",
+        "stability",
+        "problemSolve",
+        "teamRole",
+        "strength",
+        "studyHabit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SurveySubmission": {
+      "title": "SurveySubmission",
+      "description": "Completed career and university survey snapshot with computed top 3 career IDs, match scores, and user reflection note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed"],
+          "description": "Immutable terminal submission state."
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentGrade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "aimag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "soum": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "subjectRatings": {
+          "type": "object"
+        },
+        "favSubjects": {
+          "type": "array"
+        },
+        "eyeshSubjects": {
+          "type": "array"
+        },
+        "hobbies": {
+          "type": "array"
+        },
+        "envType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "stability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "problemSolve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "teamRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "strength": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "studyHabit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "topCareerIds": {
+          "type": "array",
+          "description": "Ordered list of top 3 matched career identifiers."
+        },
+        "topCareerPercents": {
+          "type": "array",
+          "description": "Ordered list of top 3 match percentages."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Personal reflection note saved by the student."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "status",
+        "studentName",
+        "studentGrade",
+        "aimag",
+        "soum",
+        "subjectRatings",
+        "favSubjects",
+        "eyeshSubjects",
+        "hobbies",
+        "envType",
+        "stability",
+        "problemSolve",
+        "teamRole",
+        "strength",
+        "studyHabit",
+        "topCareerIds",
+        "topCareerPercents",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents restricted strictly to the owning user."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/SurveyDraft" },
+      "description": "Auto-saved in-progress survey draft per user."
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/SurveySubmission" },
+      "description": "Completed survey records and calculated career matches owned by the user."
+    }
+  }
+}
